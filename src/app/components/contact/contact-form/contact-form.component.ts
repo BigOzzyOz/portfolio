@@ -38,8 +38,8 @@ export class ContactFormComponent {
     options: {
       headers: {
         'Content-Type': 'text/plain',
-        responseType: 'text',
       },
+      responseType: 'text' as const,
     },
   };
 

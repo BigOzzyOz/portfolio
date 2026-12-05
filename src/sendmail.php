@@ -40,6 +40,12 @@ switch ($_SERVER['REQUEST_METHOD']) {
                 echo "Missing required fields.";
                 exit;
             }
+
+            if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+                http_response_code(400);
+                echo "Invalid email address.";
+                exit;
+            }
             
             $headers[] = "Reply-To: $email";
     
