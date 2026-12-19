@@ -136,9 +136,34 @@ textarea {
   }
 }
 
+.send-error {
+  font-size: 16px;
+  font-weight: 400;
+  color: #E61C40;
+  text-align: center;
+  margin: 0;
+}
+
+.button-field .error-field {
+  margin-top: 8px;
+}
+
 button {
   width: 256px;
   height: 56px;
   font-size: 24px;
   font-weight: 400;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }

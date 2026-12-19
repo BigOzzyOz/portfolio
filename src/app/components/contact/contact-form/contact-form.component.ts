@@ -24,12 +24,16 @@ export class ContactFormComponent {
   errorName: boolean = false;
   privacyAccepted: boolean = false;
   submitSuccess: boolean = false;
+  sending: boolean = false;
+  submitError: boolean = false;
 
   contactMessage = new FormGroup({
     name: new FormControl('', [Validators.required, Validators.pattern('^[a-zA-ZäöüÄÖÜß\\s]+$'), Validators.minLength(3), Validators.maxLength(40)]),
     email: new FormControl('', [Validators.email, Validators.required, Validators.pattern('[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$')]),
-    message: new FormControl('', [Validators.required, Validators.minLength(4), Validators.maxLength(1000)]),
-    privacy: new FormControl('', [Validators.required, Validators.requiredTrue])
+    message: new FormControl('', [Validators.required, Validators.minLength(4),
+    Validators.maxLength(1000)]),
+    privacy: new FormControl('', [Validators.required, Validators.requiredTrue]),
+    website: new FormControl('')
   });
 
   post = {
@@ -82,16 +86,20 @@ export class ContactFormComponent {
 
 
   submitToServer() {
+    this.sending = true;
+    this.submitError = false;
     this.http
       .post(this.post.endPoint, this.post.body(this.contactMessage.value), this.post.options)
       .subscribe({
-        next: (response) => {
+        next: () => {
+          this.sending = false;
           this.mailSuccess();
         },
         error: (error) => {
+          this.sending = false;
+          this.submitError = true;
           console.error(error);
         },
-        complete: () => console.info('send post complete'),
       });
   }
 

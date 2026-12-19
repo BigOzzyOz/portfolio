@@ -19,12 +19,16 @@
   </div>
   <div class="message-field">
     <label for="message"></label>
-    <textarea placeholder="{{ls.contact[ls.language]['placeholderMessage']}}" id="message" name="message" name="message"
+    <textarea placeholder="{{ls.contact[ls.language]['placeholderMessage']}}" id="message" name="message"
       formControlName="message"></textarea>
     <div class="error-field">
       <span
         [class.error-message]="checkValidation(errorText, this.contactMessage.controls.message.valid)">{{ls.contact[ls.language]['errorText']}}</span>
     </div>
+  </div>
+  <div class="hp-field" aria-hidden="true">
+    <label for="website">Website</label>
+    <input id="website" type="text" name="website" formControlName="website" tabindex="-1" autocomplete="off">
   </div>
   <div class="privacy-field">
     <label for="privacy">
@@ -44,7 +48,10 @@
     </div>
   </div>
   <div class="button-field">
-    <button class="primary" type="submit">{{ls.contact[ls.language]['button']}}</button>
+    <button class="primary" type="submit" [disabled]="sending">{{ls.contact[ls.language]['button']}}</button>
+    <div class="error-field">
+      <span [class.error-message]="submitError">{{ls.contact[ls.language]['errorSend']}}</span>
+    </div>
   </div>
 </form>
-<app-contact-dialog [ngStyle]="{'display': submitSuccess ? 'block' : 'none'}"></app-contact-dialog>
+<app-contact-dialog [ngStyle]=" {'display': submitSuccess ? 'block' : 'none' }"></app-contact-dialog>

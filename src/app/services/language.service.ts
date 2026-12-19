@@ -121,6 +121,7 @@ export class LanguageService {
       'errorText': 'Bitte geben Sie eine Nachricht ein.',
       'errorPrivacy': 'Bitte stimmen Sie der Datenschutzerklärung zu.',
       'dialog': 'Ihre Nachricht wurde erfolgreich gesendet.',
+      'errorSend': 'Senden fehlgeschlagen. Bitte später erneut versuchen.',
     },
     "en": {
       'contact': 'Contact',
@@ -140,6 +141,7 @@ export class LanguageService {
       'errorText': 'Please enter a message.',
       'errorPrivacy': 'Please agree to the privacy policy.',
       'dialog': 'Your message has been sent successfully.',
+      'errorSend': 'Sending failed. Please try again later.',
     }
   }
 
