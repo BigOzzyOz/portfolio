@@ -33,15 +33,16 @@
   <div class="privacy-field">
     <label for="privacy">
       <div class="checkbox">
-        <img [src]="privacyAccepted ? 'assets/icons/checkbox-checked.png' : 'assets/icons/checkbox.png'" alt="">
+        <img
+          [src]="contactMessage.controls.privacy.value ? 'assets/icons/checkbox-checked.png' : 'assets/icons/checkbox.png'"
+          alt="">
       </div>
       <span>{{ls.contact[ls.language]['privacy1'] + ' '}}
         <a class="a-privacy" href="privacy">{{ls.contact[ls.language]['privacyLink']}}</a>
         {{'' + ls.contact[ls.language]['privacy2']}}
       </span>
     </label>
-    <input type="checkbox" id="privacy" name="privacy" formControlName="privacy"
-      (ngModelChange)="privacyAccepted = !privacyAccepted">
+    <input type="checkbox" id="privacy" name="privacy" formControlName="privacy">
     <div class="error-field">
       <span
         [class.error-message]="checkValidation(errorPrivacy, this.contactMessage.controls.privacy.valid) ">{{ls.contact[ls.language]['errorPrivacy']}}</span>

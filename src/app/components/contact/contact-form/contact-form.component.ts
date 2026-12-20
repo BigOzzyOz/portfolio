@@ -22,7 +22,6 @@ export class ContactFormComponent {
   errorText: boolean = false;
   errorEmail: boolean = false;
   errorName: boolean = false;
-  privacyAccepted: boolean = false;
   submitSuccess: boolean = false;
   sending: boolean = false;
   submitError: boolean = false;
@@ -32,7 +31,7 @@ export class ContactFormComponent {
     email: new FormControl('', [Validators.email, Validators.required, Validators.pattern('[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$')]),
     message: new FormControl('', [Validators.required, Validators.minLength(4),
     Validators.maxLength(1000)]),
-    privacy: new FormControl('', [Validators.required, Validators.requiredTrue]),
+    privacy: new FormControl(false, [Validators.requiredTrue]),
     website: new FormControl('')
   });
 
