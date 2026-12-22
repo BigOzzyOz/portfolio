@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ReferencesService } from '../../services/references.service';
 import { References } from '../../interfaces/references';
 import { LanguageService } from '../../services/language.service';
@@ -7,6 +7,7 @@ import { LanguageService } from '../../services/language.service';
     selector: 'app-references',
     imports: [],
     templateUrl: './references.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './references.component.scss'
 })
 

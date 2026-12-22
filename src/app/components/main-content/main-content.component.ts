@@ -1,4 +1,4 @@
-import { Component, Injectable } from '@angular/core';
+import { Component, Injectable, ChangeDetectionStrategy } from '@angular/core';
 import { LandingPageComponent } from "../../components/landing-page/landing-page.component";
 import { AboutMeComponent } from "../../components/about-me/about-me.component";
 import { SkillsComponent } from "../../components/skills/skills.component";
@@ -12,6 +12,7 @@ import { ContactComponent } from "../contact/contact.component";
     selector: 'app-main-content',
     imports: [LandingPageComponent, AboutMeComponent, SkillsComponent, PortfolioComponent, ReferencesComponent, ContactComponent],
     templateUrl: './main-content.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './main-content.component.scss'
 })
 

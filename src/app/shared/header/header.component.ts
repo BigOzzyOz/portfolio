@@ -1,5 +1,5 @@
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { MainContentComponent } from '../../components/main-content/main-content.component';
 import { LanguageService } from '../../services/language.service';
@@ -9,6 +9,7 @@ import { LanguageService } from '../../services/language.service';
     selector: 'app-header',
     imports: [],
     templateUrl: './header.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './header.component.scss'
 })
 

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ContactFormComponent } from "./contact-form/contact-form.component";
 import { LanguageService } from '../../services/language.service';
 
@@ -6,6 +6,7 @@ import { LanguageService } from '../../services/language.service';
     selector: 'app-contact',
     imports: [ContactFormComponent],
     templateUrl: './contact.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './contact.component.scss'
 })
 

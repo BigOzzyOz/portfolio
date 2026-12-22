@@ -1,4 +1,4 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ProjectService } from '../../../services/project.service';
 import { Project } from '../../../interfaces/project';
 import { LanguageService } from '../../../services/language.service';
@@ -7,6 +7,7 @@ import { LanguageService } from '../../../services/language.service';
     selector: 'app-project',
     imports: [],
     templateUrl: './project.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './project.component.scss'
 })
 
