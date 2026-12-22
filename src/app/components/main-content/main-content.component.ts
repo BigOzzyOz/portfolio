@@ -5,12 +5,12 @@ import { SkillsComponent } from "../../components/skills/skills.component";
 import { PortfolioComponent } from "../../components/portfolio/portfolio.component";
 import { ReferencesComponent } from "../../components/references/references.component";
 import { ContactComponent } from "../contact/contact.component";
-import { CommonModule } from '@angular/common';
+
 
 
 @Component({
     selector: 'app-main-content',
-    imports: [LandingPageComponent, AboutMeComponent, SkillsComponent, PortfolioComponent, ReferencesComponent, ContactComponent, CommonModule],
+    imports: [LandingPageComponent, AboutMeComponent, SkillsComponent, PortfolioComponent, ReferencesComponent, ContactComponent],
     templateUrl: './main-content.component.html',
     styleUrl: './main-content.component.scss'
 })

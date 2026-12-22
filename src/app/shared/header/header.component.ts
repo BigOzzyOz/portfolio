@@ -1,13 +1,13 @@
 
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { MainContentComponent } from '../../components/main-content/main-content.component';
 import { LanguageService } from '../../services/language.service';
 
 
 @Component({
     selector: 'app-header',
-    imports: [CommonModule,],
+    imports: [],
     templateUrl: './header.component.html',
     styleUrl: './header.component.scss'
 })
