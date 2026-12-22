@@ -14,10 +14,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Use Node.js 18
+      - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
 
       - name: Install dependencies
         run: npm ci
@@ -26,17 +26,21 @@ jobs:
         run: npm run build -- --configuration production
 
       - name: Upload source maps to Sentry
+        if: github.event_name == 'push'
         run: npm run sentry:sourcemaps
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
       - name: Remove source maps before deploy
+        if: github.event_name == 'push'
         run: find dist/portfolio/browser -name "*.map" -type f -delete
 
       - name: Install lftp
+        if: github.event_name == 'push'
         run: sudo apt-get update && sudo apt-get install -y lftp
 
       - name: Deploy with lftp (sync, exclude .htaccess, sendmail.php, favicon.ico)
+        if: github.event_name == 'push'
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
