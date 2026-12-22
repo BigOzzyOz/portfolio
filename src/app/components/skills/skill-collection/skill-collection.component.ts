@@ -1,11 +1,11 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, inject } from '@angular/core';
 import { LanguageService } from '../../../services/language.service';
 
 
 @Component({
     selector: 'app-skill-collection',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './skill-collection.component.html',
     styleUrl: './skill-collection.component.scss'
 })
