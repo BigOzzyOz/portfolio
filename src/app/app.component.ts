@@ -5,11 +5,10 @@ import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [CommonModule, RouterOutlet, HeaderComponent, FooterComponent],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss', '../style/styles.scss']
+    selector: 'app-root',
+    imports: [CommonModule, RouterOutlet, HeaderComponent, FooterComponent],
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss', '../style/styles.scss']
 })
 export class AppComponent {
   title = 'portfolio';

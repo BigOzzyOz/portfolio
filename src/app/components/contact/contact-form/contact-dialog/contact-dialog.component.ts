@@ -3,11 +3,10 @@ import { ContactFormComponent } from '../contact-form.component';
 import { LanguageService } from '../../../../services/language.service';
 
 @Component({
-  selector: 'app-contact-dialog',
-  standalone: true,
-  imports: [],
-  templateUrl: './contact-dialog.component.html',
-  styleUrl: './contact-dialog.component.scss'
+    selector: 'app-contact-dialog',
+    imports: [],
+    templateUrl: './contact-dialog.component.html',
+    styleUrl: './contact-dialog.component.scss'
 })
 
 export class ContactDialogComponent {

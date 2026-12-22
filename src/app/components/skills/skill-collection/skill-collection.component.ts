@@ -4,11 +4,10 @@ import { LanguageService } from '../../../services/language.service';
 
 
 @Component({
-  selector: 'app-skill-collection',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './skill-collection.component.html',
-  styleUrl: './skill-collection.component.scss'
+    selector: 'app-skill-collection',
+    imports: [CommonModule],
+    templateUrl: './skill-collection.component.html',
+    styleUrl: './skill-collection.component.scss'
 })
 
 export class SkillCollectionComponent {

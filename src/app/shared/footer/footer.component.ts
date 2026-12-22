@@ -4,11 +4,10 @@ import { MainContentComponent } from '../../components/main-content/main-content
 import { LanguageService } from '../../services/language.service';
 
 @Component({
-  selector: 'app-footer',
-  standalone: true,
-  imports: [SocialLinksComponent],
-  templateUrl: './footer.component.html',
-  styleUrls: ['./../../../style/styles.scss', './footer.component.scss',]
+    selector: 'app-footer',
+    imports: [SocialLinksComponent],
+    templateUrl: './footer.component.html',
+    styleUrls: ['./../../../style/styles.scss', './footer.component.scss',]
 })
 
 export class FooterComponent {
