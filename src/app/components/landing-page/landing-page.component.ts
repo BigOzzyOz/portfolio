@@ -5,11 +5,10 @@ import { SocialLinksComponent } from "../../shared/social-links/social-links.com
 import { MainContentComponent } from '../main-content/main-content.component';
 
 @Component({
-  selector: 'app-landing-page',
-  standalone: true,
-  imports: [CommonModule, SocialLinksComponent],
-  templateUrl: './landing-page.component.html',
-  styleUrl: './landing-page.component.scss'
+    selector: 'app-landing-page',
+    imports: [CommonModule, SocialLinksComponent],
+    templateUrl: './landing-page.component.html',
+    styleUrl: './landing-page.component.scss'
 })
 
 export class LandingPageComponent {

@@ -5,11 +5,10 @@ import { Project } from '../../interfaces/project';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
-  selector: 'app-portfolio',
-  standalone: true,
-  imports: [ProjectComponent],
-  templateUrl: './portfolio.component.html',
-  styleUrl: './portfolio.component.scss'
+    selector: 'app-portfolio',
+    imports: [ProjectComponent],
+    templateUrl: './portfolio.component.html',
+    styleUrl: './portfolio.component.scss'
 })
 
 export class PortfolioComponent {

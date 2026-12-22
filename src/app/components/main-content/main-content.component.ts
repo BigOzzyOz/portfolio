@@ -9,11 +9,10 @@ import { CommonModule } from '@angular/common';
 
 
 @Component({
-  selector: 'app-main-content',
-  standalone: true,
-  imports: [LandingPageComponent, AboutMeComponent, SkillsComponent, PortfolioComponent, ReferencesComponent, ContactComponent, CommonModule],
-  templateUrl: './main-content.component.html',
-  styleUrl: './main-content.component.scss'
+    selector: 'app-main-content',
+    imports: [LandingPageComponent, AboutMeComponent, SkillsComponent, PortfolioComponent, ReferencesComponent, ContactComponent, CommonModule],
+    templateUrl: './main-content.component.html',
+    styleUrl: './main-content.component.scss'
 })
 
 @Injectable({ providedIn: 'root' })
