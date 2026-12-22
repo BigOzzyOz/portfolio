@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ContactDialogComponent } from './contact-dialog/contact-dialog.component';
 import { CommonModule } from '@angular/common';
@@ -9,6 +9,7 @@ import { LanguageService } from '../../../services/language.service';
     selector: 'app-contact-form',
     imports: [FormsModule, ReactiveFormsModule, ContactDialogComponent, CommonModule],
     templateUrl: './contact-form.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './contact-form.component.scss'
 })
 
