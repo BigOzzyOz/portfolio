@@ -1,17 +1,17 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LanguageService } from '../../services/language.service';
-import { MainContentComponent } from '../main-content/main-content.component';
+import { ScrollService } from '../../services/scroll.service';
 
 @Component({
-    selector: 'app-privacy',
-    imports: [],
-    templateUrl: './privacy.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './privacy.component.scss'
+  selector: 'app-privacy',
+  imports: [],
+  templateUrl: './privacy.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './privacy.component.scss'
 })
 export class PrivacyComponent {
   ls = inject(LanguageService);
-  main = inject(MainContentComponent);
+  scroll = inject(ScrollService);
 
   source: string = 'assets/icons/back-arrow.png';
 
