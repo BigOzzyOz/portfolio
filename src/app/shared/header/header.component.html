@@ -8,14 +8,17 @@
     <ul [class.active]="burgerMenu">
       @for (link of headerLinks; track $index) {
         <li>
-          <a class="a-text" (click)="scroll.scrollTo(link); checkBurgerMenu();">
+          <a class="a-text" href="#{{ link }}" (click)="checkBurgerMenu();">
             {{ ls.header[ls.language][link] }}
           </a>
         </li>
       }
-      <li class="language" (click)="languageBurger ? languageBurger = false : languageBurger = true">
-        <img [src]="languageBurger ? 'assets/icons/globe-hover.png' : 'assets/icons/globe.png'" alt="language">
-        <div class="language-menu" [style.transform]="languageBurger ? 'scale(1)' : 'scale(0)'">
+      <li class="language">
+        <button type="button" class="language-toggle" (click)="languageBurger.set(!languageBurger())"
+          aria-label="Toggle language menu" [attr.aria-expanded]="languageBurger()">
+          <img [src]="languageBurger() ? 'assets/icons/globe-hover.png' : 'assets/icons/globe.png'" alt="">
+        </button>
+        <div class="language-menu" [style.transform]="languageBurger() ? 'scale(1)' : 'scale(0)'">
           <p (click)="$event.stopPropagation(); ls.setLanguage('de'); checkBurgerMenu();">
             Deutsch
           </p>

@@ -10,8 +10,8 @@ describe('HeaderComponent', () => {
     await TestBed.configureTestingModule({
       imports: [HeaderComponent]
     })
-    .compileComponents();
-    
+      .compileComponents();
+
     fixture = TestBed.createComponent(HeaderComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -19,5 +19,18 @@ describe('HeaderComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should close the language menu when clicking outside', () => {
+    component.languageBurger.set(true);
+    document.body.click();
+    expect(component.languageBurger()).toBeFalse();
+  });
+
+  it('should close the language menu when pressing Escape', () => {
+    component.languageBurger.set(true);
+    const event = new KeyboardEvent('keydown', { key: 'Escape' });
+    document.dispatchEvent(event);
+    expect(component.languageBurger()).toBeFalse();
   });
 });

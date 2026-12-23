@@ -1,6 +1,5 @@
 
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
-import { ScrollService } from '../../services/scroll.service';
+import { Component, inject, ChangeDetectionStrategy, HostListener, signal } from '@angular/core';
 import { LanguageService } from '../../services/language.service';
 
 
@@ -14,10 +13,9 @@ import { LanguageService } from '../../services/language.service';
 
 export class HeaderComponent {
   ls = inject(LanguageService);
-  scroll = inject(ScrollService);
 
   srcLanguage: string = 'assets/icons/globe.png';
-  languageBurger: boolean = false;
+  languageBurger = signal(false);
   burger: string = 'assets/icons/burger.png';
   burgerMenu: boolean = false;
   headerLinks: string[] = ['aboutMe', 'skills', 'portfolio', 'references', 'contact'];
@@ -37,10 +35,20 @@ export class HeaderComponent {
     }
   }
 
-
   checkBurgerMenu() {
-    this.languageBurger = false;
+    this.languageBurger.set(false);
     this.burgerMenu = false;
     this.burger = this.burgerMenu ? 'assets/icons/close-final.png' : 'assets/icons/burger.png'
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event) {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.language')) this.languageBurger.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.languageBurger.set(false);
   }
 }
