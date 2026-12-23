@@ -1,16 +1,16 @@
 
-import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+
 import { MainContentComponent } from '../../components/main-content/main-content.component';
 import { LanguageService } from '../../services/language.service';
 
 
 @Component({
-  selector: 'app-header',
-  standalone: true,
-  imports: [CommonModule,],
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+    selector: 'app-header',
+    imports: [],
+    templateUrl: './header.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './header.component.scss'
 })
 
 export class HeaderComponent {

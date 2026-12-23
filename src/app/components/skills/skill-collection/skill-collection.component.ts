@@ -1,14 +1,14 @@
-import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LanguageService } from '../../../services/language.service';
 
 
 @Component({
-  selector: 'app-skill-collection',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './skill-collection.component.html',
-  styleUrl: './skill-collection.component.scss'
+    selector: 'app-skill-collection',
+    imports: [],
+    templateUrl: './skill-collection.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './skill-collection.component.scss'
 })
 
 export class SkillCollectionComponent {

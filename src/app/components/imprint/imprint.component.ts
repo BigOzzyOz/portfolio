@@ -1,13 +1,13 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LanguageService } from '../../services/language.service';
 import { MainContentComponent } from '../main-content/main-content.component';
 
 @Component({
-  selector: 'app-imprint',
-  standalone: true,
-  imports: [],
-  templateUrl: './imprint.component.html',
-  styleUrl: './imprint.component.scss'
+    selector: 'app-imprint',
+    imports: [],
+    templateUrl: './imprint.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './imprint.component.scss'
 })
 
 export class ImprintComponent {
