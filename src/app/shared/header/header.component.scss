@@ -59,11 +59,6 @@ header {
       height: auto;
       border: none;
       background: none;
-
-      &:focus-visible {
-        outline: 2px solid $primary-color;
-        outline-offset: 4px;
-      }
     }
 
     .language-menu {
@@ -79,14 +74,24 @@ header {
       width: 200px;
       transform-origin: top right;
       transform: scale(0);
-      transition: transform 125ms ease-in-out;
+      visibility: hidden;
+      transition: transform 125ms ease-in-out, visibility 125ms;
       background-color: $background-color;
       border: 1px solid $primary-color;
       border-radius: 8px;
 
-      p {
+      &.open {
+        transform: scale(1);
+        visibility: visible;
+      }
+
+      button {
+        width: auto;
+        height: auto;
+        border: none;
+        background: none;
         font-size: 20px;
-        cursor: pointer;
+        font-weight: 400;
 
         &:hover {
           color: $primary-color;

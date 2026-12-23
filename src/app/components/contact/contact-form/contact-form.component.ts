@@ -6,11 +6,11 @@ import { HttpClient } from '@angular/common/http';
 import { LanguageService } from '../../../services/language.service';
 
 @Component({
-    selector: 'app-contact-form',
-    imports: [FormsModule, ReactiveFormsModule, ContactDialogComponent, CommonModule],
-    templateUrl: './contact-form.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './contact-form.component.scss'
+  selector: 'app-contact-form',
+  imports: [FormsModule, ReactiveFormsModule, ContactDialogComponent, CommonModule],
+  templateUrl: './contact-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './contact-form.component.scss'
 })
 
 export class ContactFormComponent {

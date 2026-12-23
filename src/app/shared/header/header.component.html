@@ -18,13 +18,13 @@
           aria-label="Toggle language menu" [attr.aria-expanded]="languageBurger()">
           <img [src]="languageBurger() ? 'assets/icons/globe-hover.png' : 'assets/icons/globe.png'" alt="">
         </button>
-        <div class="language-menu" [style.transform]="languageBurger() ? 'scale(1)' : 'scale(0)'">
-          <p (click)="$event.stopPropagation(); ls.setLanguage('de'); checkBurgerMenu();">
+        <div class="language-menu" [class.open]="languageBurger()">
+          <button type="button" (click)="ls.setLanguage('de'); checkBurgerMenu();">
             Deutsch
-          </p>
-          <p (click)="$event.stopPropagation(); ls.setLanguage('en'); checkBurgerMenu();">
+          </button>
+          <button type="button" (click)="ls.setLanguage('en'); checkBurgerMenu();">
             English
-          </p>
+          </button>
         </div>
       </li>
     </ul>
