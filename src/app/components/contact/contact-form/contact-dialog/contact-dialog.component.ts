@@ -1,22 +1,21 @@
-import { Component, ElementRef, HostListener, inject, ChangeDetectionStrategy } from '@angular/core';
-import { ContactFormComponent } from '../contact-form.component';
+import { Component, ElementRef, HostListener, inject, output, ChangeDetectionStrategy } from '@angular/core';
 import { LanguageService } from '../../../../services/language.service';
 
 @Component({
-    selector: 'app-contact-dialog',
-    imports: [],
-    templateUrl: './contact-dialog.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './contact-dialog.component.scss'
+  selector: 'app-contact-dialog',
+  imports: [],
+  templateUrl: './contact-dialog.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './contact-dialog.component.scss'
 })
 
 export class ContactDialogComponent {
   ls = inject(LanguageService);
+  private elementRef = inject(ElementRef);
 
-  constructor(private elementRef: ElementRef, public contactForm: ContactFormComponent) { }
+  closed = output<void>();
 
   @HostListener('document:click', ['$event'])
-
   onDocumentClick(event: MouseEvent) {
     if (!this.elementRef.nativeElement.contains(event.target)) {
       this.closeModal();
@@ -24,7 +23,6 @@ export class ContactDialogComponent {
   }
 
   closeModal() {
-    this.contactForm.submitSuccess = false;
+    this.closed.emit();
   }
-
 }
