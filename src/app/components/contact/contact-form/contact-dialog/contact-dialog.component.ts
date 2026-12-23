@@ -22,6 +22,11 @@ export class ContactDialogComponent {
     }
   }
 
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.closeModal();
+  }
+
   closeModal() {
     this.closed.emit();
   }

@@ -21,10 +21,25 @@ describe('ContactDialogComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should report when it is closed', () => {
+  it('should report when it is closed by clicking OK', () => {
     let closed = false;
     component.closed.subscribe(() => closed = true);
     fixture.nativeElement.querySelector('button').click();
+    expect(closed).toBeTrue();
+  });
+
+  it('should report when it is closed by clicking outside', () => {
+    let closed = false;
+    component.closed.subscribe(() => closed = true);
+    document.body.click();
+    expect(closed).toBeTrue();
+  });
+
+  it('should report when it is closed by pressing Escape', () => {
+    let closed = false;
+    component.closed.subscribe(() => closed = true);
+    const event = new KeyboardEvent('keydown', { key: 'Escape' });
+    document.dispatchEvent(event);
     expect(closed).toBeTrue();
   });
 });
