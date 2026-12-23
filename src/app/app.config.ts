@@ -1,7 +1,8 @@
 import { ApplicationConfig, APP_INITIALIZER, ErrorHandler } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, TitleStrategy } from '@angular/router';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { PageMetaService } from './services/page-meta.service';
 import * as Sentry from "@sentry/angular";
 
 import { routes } from './app.routes';
@@ -9,6 +10,7 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
+    { provide: TitleStrategy, useExisting: PageMetaService },
     provideHttpClient(withXhr()),
     {
       provide: ErrorHandler,

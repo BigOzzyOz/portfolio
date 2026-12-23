@@ -1,11 +1,34 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class LanguageService {
-  language: string = sessionStorage.getItem('lang') || this.getBrowserLanguage();
+  readonly current = signal(sessionStorage.getItem('lang') || this.getBrowserLanguage());
+
+  get language(): string {
+    return this.current();
+  }
+
+  meta: { [key: string]: { [key: string]: string } } = {
+    'de': {
+      'homeTitle': 'Jan Holtschke | Fullstack Developer',
+      'homeDescription': 'Portfolio von Jan Holtschke, Fullstack Developer aus der Rhein-Neckar-Region. Projekte mit Angular, Python und Django, im Büro oder remote.',
+      'imprintTitle': 'Impressum | Jan Holtschke',
+      'imprintDescription': 'Impressum und Kontaktdaten von Jan Holtschke.',
+      'privacyTitle': 'Datenschutzerklärung | Jan Holtschke',
+      'privacyDescription': 'Welche Daten diese Webseite verarbeitet und welche Rechte Sie haben.',
+    },
+    "en": {
+      'homeTitle': 'Jan Holtschke | Fullstack Developer',
+      'homeDescription': 'Portfolio of Jan Holtschke, Fullstack Developer from the Rhine-Neckar region in Germany. Projects with Angular, Python and Django, onsite or remote.',
+      'imprintTitle': 'Legal Notice | Jan Holtschke',
+      'imprintDescription': 'Legal notice and contact details of Jan Holtschke.',
+      'privacyTitle': 'Privacy Policy | Jan Holtschke',
+      'privacyDescription': 'What data this website processes and what rights you have.',
+    }
+  }
 
   header: { [key: string]: { [key: string]: string } } = {
     'de': {
@@ -167,7 +190,7 @@ export class LanguageService {
 
 
   setLanguage(language: string) {
-    this.language = language;
+    this.current.set(language);
     sessionStorage.setItem('lang', language);
   }
 
