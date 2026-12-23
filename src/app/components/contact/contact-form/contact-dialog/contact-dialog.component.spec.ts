@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { ContactFormComponent } from '../contact-form.component';
 import { ContactDialogComponent } from './contact-dialog.component';
 
 describe('ContactDialogComponent', () => {
@@ -8,10 +8,11 @@ describe('ContactDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ContactDialogComponent]
+      imports: [ContactDialogComponent],
+      providers: [ContactFormComponent]
     })
-    .compileComponents();
-    
+      .compileComponents();
+
     fixture = TestBed.createComponent(ContactDialogComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
