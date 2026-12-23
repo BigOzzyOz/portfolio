@@ -98,6 +98,11 @@
             "styles": [
               "src/style/styles.scss"
             ],
+                        "stylePreprocessorOptions": {
+              "includePaths": [
+                "src/style"
+              ]
+            },
             "scripts": []
           }
         }
