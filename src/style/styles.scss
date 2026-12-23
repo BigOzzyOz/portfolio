@@ -81,6 +81,7 @@ app-root {
   width: 100%;
   overflow: hidden;
   align-items: center;
+  overflow: clip;
 
   .app-header {
     position: fixed;
