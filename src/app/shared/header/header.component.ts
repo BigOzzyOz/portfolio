@@ -1,21 +1,20 @@
 
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
-
-import { MainContentComponent } from '../../components/main-content/main-content.component';
+import { ScrollService } from '../../services/scroll.service';
 import { LanguageService } from '../../services/language.service';
 
 
 @Component({
-    selector: 'app-header',
-    imports: [],
-    templateUrl: './header.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './header.component.scss'
+  selector: 'app-header',
+  imports: [],
+  templateUrl: './header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrls: ['./header.component.scss']
 })
 
 export class HeaderComponent {
   ls = inject(LanguageService);
-  main = inject(MainContentComponent);
+  scroll = inject(ScrollService);
 
   srcLanguage: string = 'assets/icons/globe.png';
   languageBurger: boolean = false;
