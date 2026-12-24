@@ -4,11 +4,11 @@ import { LanguageService } from '../../../services/language.service';
 
 
 @Component({
-    selector: 'app-skill-collection',
-    imports: [],
-    templateUrl: './skill-collection.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './skill-collection.component.scss'
+  selector: 'app-skill-collection',
+  imports: [],
+  templateUrl: './skill-collection.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './skill-collection.component.scss'
 })
 
 export class SkillCollectionComponent {
@@ -34,7 +34,7 @@ export class SkillCollectionComponent {
     { name: 'HTML', img: 'assets/icons/skills/html.png' },
     { name: 'CSS', img: 'assets/icons/skills/css.png' },
     { name: 'SASS', img: 'assets/icons/skills/sass.svg' },
-    { name: 'Materal Design', img: 'assets/icons/skills/material-design.png' },
+    { name: 'Material Design', img: 'assets/icons/skills/material-design.png' },
     { name: 'Git', img: 'assets/icons/skills/git.png' },
     { name: 'Scrum', img: 'assets/icons/skills/scrum.png' },
     { name: 'Wordpress', img: 'assets/icons/skills/wordpress.png' },
