@@ -1,5 +1,5 @@
 
-import { Component, inject, ChangeDetectionStrategy, HostListener, signal, WritableSignal, viewChild, ElementRef } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, HostListener, signal, WritableSignal, viewChild, ElementRef, computed } from '@angular/core';
 import { LanguageService } from '../../services/language.service';
 
 
@@ -16,28 +16,24 @@ export class HeaderComponent {
 
   languageBurger: WritableSignal<boolean> = signal(false);
   burgerMenu: WritableSignal<boolean> = signal(false);
-  burger: string = 'assets/icons/burger.png';
+  burgerHover: WritableSignal<boolean> = signal(false);
+  burger = computed(() => {
+    if (this.burgerMenu()) return this.burgerHover() ? 'assets/icons/close-medium.png' : 'assets/icons/close-final.png';
+    return this.burgerHover() ? 'assets/icons/burger-transition.png' : 'assets/icons/burger.png';
+  });
   headerLinks: string[] = ['aboutMe', 'skills', 'portfolio', 'references', 'contact'];
   languageButton = viewChild<ElementRef<HTMLButtonElement>>('languageButton');
 
   constructor() { }
 
-  toggleBurger(e: Event) {
-    if (e.type === 'mouseout') this.burger = this.burgerMenu() ? 'assets/icons/close-final.png' : 'assets/icons/burger.png';
-    else if (e.type === 'mouseover') this.burger = this.burgerMenu() ? 'assets/icons/close-medium.png' : 'assets/icons/burger-transition.png';
-    else if (e.type === 'click') {
-      this.burger = !this.burgerMenu() ? 'assets/icons/close-medium.png' : 'assets/icons/burger-transition.png';
-      setTimeout(() => {
-        this.burgerMenu.set(!this.burgerMenu());
-        this.burger = this.burgerMenu() ? 'assets/icons/close-final.png' : 'assets/icons/burger.png';
-      }, 125);
-    }
+  toggleBurger() {
+    this.burgerMenu.set(!this.burgerMenu());
+    this.burgerHover.set(false);
   }
 
   checkBurgerMenu() {
     this.languageBurger.set(false);
     this.burgerMenu.set(false);
-    this.burger = 'assets/icons/burger.png'
   }
 
   closeLanguageMenuOnFocusOut(event: FocusEvent) {
@@ -57,7 +53,6 @@ export class HeaderComponent {
   onEscape() {
     if (this.burgerMenu()) {
       this.burgerMenu.set(false);
-      this.burger = 'assets/icons/burger.png';
     }
     if (this.languageBurger()) {
       this.languageBurger.set(false);
