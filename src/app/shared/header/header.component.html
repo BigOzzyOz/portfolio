@@ -3,8 +3,10 @@
     <img class="logo" src="assets/img/logo_jhro.png" alt="logo">
   </a>
   <nav>
-    <img class="burger" (mouseover)="toggleBurger($event)" (mouseout)="toggleBurger($event)"
-      (click)="toggleBurger($event)" [src]="burger" alt="">
+    <button type="button" class="burger-toggle" (mouseover)="toggleBurger($event)" (mouseout)="toggleBurger($event)"
+      (click)="toggleBurger($event)" aria-label="Toggle burger menu" [attr.aria-expanded]="burgerMenu()">
+      <img class="burger" [src]="burger" alt="">
+    </button>
     <ul [class.active]="burgerMenu()">
       @for (link of headerLinks; track $index) {
         <li>
@@ -18,7 +20,7 @@
           aria-label="Toggle language menu" [attr.aria-expanded]="languageBurger()">
           <img [src]="languageBurger() ? 'assets/icons/globe-hover.png' : 'assets/icons/globe.png'" alt="">
         </button>
-        <div #languageMenu class="language-menu" [class.open]="languageBurger()">
+        <div class="language-menu" [class.open]="languageBurger()">
           <button type="button" (click)="ls.setLanguage('de'); checkBurgerMenu(); languageButton.focus()">
             Deutsch
           </button>
