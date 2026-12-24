@@ -1,5 +1,5 @@
 
-import { Component, inject, ChangeDetectionStrategy, HostListener, signal, WritableSignal } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, HostListener, signal, WritableSignal, viewChild, ElementRef } from '@angular/core';
 import { LanguageService } from '../../services/language.service';
 
 
@@ -18,7 +18,7 @@ export class HeaderComponent {
   burgerMenu: WritableSignal<boolean> = signal(false);
   burger: string = 'assets/icons/burger.png';
   headerLinks: string[] = ['aboutMe', 'skills', 'portfolio', 'references', 'contact'];
-
+  languageButton = viewChild<ElementRef<HTMLButtonElement>>('languageButton');
 
   constructor() { }
 
@@ -48,6 +48,13 @@ export class HeaderComponent {
 
   @HostListener('document:keydown.escape')
   onEscape() {
-    this.languageBurger.set(false);
+    if (this.burgerMenu()) {
+      this.burgerMenu.set(false);
+      this.burger = 'assets/icons/burger.png';
+    }
+    if (this.languageBurger()) {
+      this.languageBurger.set(false);
+      this.languageButton()?.nativeElement.focus();
+    }
   }
 }

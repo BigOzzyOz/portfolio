@@ -14,15 +14,15 @@
         </li>
       }
       <li class="language">
-        <button type="button" class="language-toggle" (click)="languageBurger.set(!languageBurger())"
+        <button #languageButton type="button" class="language-toggle" (click)="languageBurger.set(!languageBurger())"
           aria-label="Toggle language menu" [attr.aria-expanded]="languageBurger()">
           <img [src]="languageBurger() ? 'assets/icons/globe-hover.png' : 'assets/icons/globe.png'" alt="">
         </button>
         <div class="language-menu" [class.open]="languageBurger()">
-          <button type="button" (click)="ls.setLanguage('de'); checkBurgerMenu();">
+          <button type="button" (click)="ls.setLanguage('de'); checkBurgerMenu(); languageButton.focus()">
             Deutsch
           </button>
-          <button type="button" (click)="ls.setLanguage('en'); checkBurgerMenu();">
+          <button type="button" (click)="ls.setLanguage('en'); checkBurgerMenu(); languageButton.focus()">
             English
           </button>
         </div>
