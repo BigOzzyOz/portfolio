@@ -1,27 +1,33 @@
 <header>
   <a class="logo" href="#">
-    <img class="logo" src="assets/img/logo_jhro.png" alt="logo">
+    <img class="logo" src="assets/img/logo_jhro.png" alt="Jan Holtschke Home">
   </a>
   <nav>
-    <img class="burger" (mouseover)="toggleBurger($event)" (mouseout)="toggleBurger($event)"
-      (click)="toggleBurger($event)" [src]="burger" alt="">
-    <ul [class.active]="burgerMenu">
+    <button #burgerButton type="button" class="burger-toggle" (mouseenter)="burgerHover.set(true)"
+      (mouseleave)="burgerHover.set(false)" (click)="toggleBurger()" aria-label="Toggle burger menu"
+      [attr.aria-expanded]="burgerMenu()">
+      <img class="burger" [src]="burger()" alt="">
+    </button>
+    <ul [class.active]="burgerMenu()">
       @for (link of headerLinks; track $index) {
         <li>
-          <a class="a-text" (click)="scroll.scrollTo(link); checkBurgerMenu();">
+          <a class="a-text" href="#{{ link }}" (click)="checkBurgerMenu();">
             {{ ls.header[ls.language][link] }}
           </a>
         </li>
       }
-      <li class="language" (click)="languageBurger ? languageBurger = false : languageBurger = true">
-        <img [src]="languageBurger ? 'assets/icons/globe-hover.png' : 'assets/icons/globe.png'" alt="language">
-        <div class="language-menu" [style.transform]="languageBurger ? 'scale(1)' : 'scale(0)'">
-          <p (click)="$event.stopPropagation(); ls.setLanguage('de'); checkBurgerMenu();">
+      <li class="language" (focusout)="closeLanguageMenuOnFocusOut($event)">
+        <button #languageButton type="button" class="language-toggle" (click)="languageBurger.set(!languageBurger())"
+          aria-label="Toggle language menu" [attr.aria-expanded]="languageBurger()">
+          <img [src]="languageBurger() ? 'assets/icons/globe-hover.png' : 'assets/icons/globe.png'" alt="">
+        </button>
+        <div class="language-menu" [class.open]="languageBurger()">
+          <button type="button" (click)="ls.setLanguage('de'); languageBurger.set(false); languageButton.focus()">
             Deutsch
-          </p>
-          <p (click)="$event.stopPropagation(); ls.setLanguage('en'); checkBurgerMenu();">
+          </button>
+          <button type="button" (click)="ls.setLanguage('en'); languageBurger.set(false); languageButton.focus()">
             English
-          </p>
+          </button>
         </div>
       </li>
     </ul>

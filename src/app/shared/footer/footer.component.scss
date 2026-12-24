@@ -1,4 +1,4 @@
-@import 'variables';
+@use 'variables' as *;
 
 footer {
   position: relative;
@@ -9,6 +9,7 @@ footer {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
   background-color: $background-color;
   background-image: radial-gradient(ellipse farthest-side at 50% -5%,
       #1A2743 0%,
@@ -36,6 +37,10 @@ footer {
 }
 
 .back-to-top {
+  width: auto;
+  height: auto;
+  border: none;
+  background: none;
   position: absolute;
   cursor: pointer;
   top: -80px;
