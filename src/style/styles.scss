@@ -1,5 +1,5 @@
-@import 'variables';
-@import 'fonts';
+@use 'variables' as *;
+@use 'fonts' as *;
 
 * {
   margin: 0;
@@ -81,6 +81,7 @@ app-root {
   width: 100%;
   overflow: hidden;
   align-items: center;
+  overflow: clip;
 
   .app-header {
     position: fixed;
@@ -124,7 +125,6 @@ app-root {
 
 button {
   cursor: pointer;
-  outline: none;
   text-align: center;
   font-size: 16px;
   transition: all 125ms ease;
@@ -162,6 +162,14 @@ button {
       color: $secondary-color;
       border: 1px solid #fff;
     }
+  }
+}
+
+button,
+a {
+  &:focus-visible {
+    outline: 2px solid $primary-color;
+    outline-offset: 4px;
   }
 }
 
