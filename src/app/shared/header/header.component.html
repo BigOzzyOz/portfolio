@@ -5,7 +5,7 @@
   <nav>
     <img class="burger" (mouseover)="toggleBurger($event)" (mouseout)="toggleBurger($event)"
       (click)="toggleBurger($event)" [src]="burger" alt="">
-    <ul [class.active]="burgerMenu">
+    <ul [class.active]="burgerMenu()">
       @for (link of headerLinks; track $index) {
         <li>
           <a class="a-text" href="#{{ link }}" (click)="checkBurgerMenu();">
