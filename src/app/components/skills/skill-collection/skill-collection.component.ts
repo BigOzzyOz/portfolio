@@ -1,5 +1,5 @@
 
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, computed, WritableSignal, signal } from '@angular/core';
 import { LanguageService } from '../../../services/language.service';
 
 
@@ -13,8 +13,10 @@ import { LanguageService } from '../../../services/language.service';
 
 export class SkillCollectionComponent {
   ls = inject(LanguageService);
-
-  source: string = 'assets/icons/skills/continually-learning-orange.png'
+  continueActive: WritableSignal<boolean> = signal(false);
+  continueSource = computed(() => {
+    return this.continueActive() ? 'assets/icons/skills/continually-learning.png' : 'assets/icons/skills/continually-learning-orange.png';
+  });
 
   skillsKnown: { name: string, img: string }[] = [
     { name: 'Angular', img: 'assets/icons/skills/angular.png' },

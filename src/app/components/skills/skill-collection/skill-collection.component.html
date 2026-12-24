@@ -5,9 +5,9 @@
       <p>{{skill.name}}</p>
     </div>
   }
-  <div class="continue" (mouseover)="source = 'assets/icons/skills/continually-learning.png'"
-    (mouseout)="source = 'assets/icons/skills/continually-learning-orange.png'">
-    <img [src]="source" alt="">
+  <div tabindex="0" class="continue" (mouseenter)="continueActive.set(true)" (mouseleave)="continueActive.set(false)"
+    (focusin)="continueActive.set(true)" (focusout)="continueActive.set(false)">
+    <img [src]="continueSource()" alt="">
     <p>{{ls.skills[ls.language]['continue']}}</p>
     <div class="continue-window">
       <p>{{ls.skills[ls.language]['focus']}}</p>
