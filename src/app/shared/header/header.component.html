@@ -1,9 +1,9 @@
 <header>
   <a class="logo" href="#">
-    <img class="logo" src="assets/img/logo_jhro.png" alt="logo">
+    <img class="logo" src="assets/img/logo_jhro.png" alt="Jan Holtschke Home">
   </a>
   <nav>
-    <button type="button" class="burger-toggle" (mouseenter)="burgerHover.set(true)"
+    <button #burgerButton type="button" class="burger-toggle" (mouseenter)="burgerHover.set(true)"
       (mouseleave)="burgerHover.set(false)" (click)="toggleBurger()" aria-label="Toggle burger menu"
       [attr.aria-expanded]="burgerMenu()">
       <img class="burger" [src]="burger()" alt="">
@@ -22,10 +22,10 @@
           <img [src]="languageBurger() ? 'assets/icons/globe-hover.png' : 'assets/icons/globe.png'" alt="">
         </button>
         <div class="language-menu" [class.open]="languageBurger()">
-          <button type="button" (click)="ls.setLanguage('de'); checkBurgerMenu(); languageButton.focus()">
+          <button type="button" (click)="ls.setLanguage('de'); languageBurger.set(false); languageButton.focus()">
             Deutsch
           </button>
-          <button type="button" (click)="ls.setLanguage('en'); checkBurgerMenu(); languageButton.focus()">
+          <button type="button" (click)="ls.setLanguage('en'); languageBurger.set(false); languageButton.focus()">
             English
           </button>
         </div>

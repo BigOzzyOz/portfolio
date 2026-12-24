@@ -1,5 +1,5 @@
 
-import { Component, inject, ChangeDetectionStrategy, HostListener, signal, WritableSignal, viewChild, ElementRef, computed } from '@angular/core';
+import { Component, inject, HostListener, signal, WritableSignal, viewChild, ElementRef, computed } from '@angular/core';
 import { LanguageService } from '../../services/language.service';
 
 
@@ -7,7 +7,6 @@ import { LanguageService } from '../../services/language.service';
   selector: 'app-header',
   imports: [],
   templateUrl: './header.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./header.component.scss']
 })
 
@@ -23,6 +22,7 @@ export class HeaderComponent {
   });
   headerLinks: string[] = ['aboutMe', 'skills', 'portfolio', 'references', 'contact'];
   languageButton = viewChild<ElementRef<HTMLButtonElement>>('languageButton');
+  burgerButton = viewChild<ElementRef<HTMLButtonElement>>('burgerButton');
 
   constructor() { }
 
@@ -51,8 +51,9 @@ export class HeaderComponent {
 
   @HostListener('document:keydown.escape')
   onEscape() {
-    if (this.burgerMenu()) {
+    if (this.burgerMenu() && !this.languageBurger()) {
       this.burgerMenu.set(false);
+      this.burgerButton()?.nativeElement.focus();
     }
     if (this.languageBurger()) {
       this.languageBurger.set(false);
