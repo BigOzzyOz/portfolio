@@ -13,12 +13,12 @@
           </a>
         </li>
       }
-      <li class="language">
+      <li class="language" (focusout)="closeLanguageMenuOnFocusOut($event)">
         <button #languageButton type="button" class="language-toggle" (click)="languageBurger.set(!languageBurger())"
           aria-label="Toggle language menu" [attr.aria-expanded]="languageBurger()">
           <img [src]="languageBurger() ? 'assets/icons/globe-hover.png' : 'assets/icons/globe.png'" alt="">
         </button>
-        <div class="language-menu" [class.open]="languageBurger()">
+        <div #languageMenu class="language-menu" [class.open]="languageBurger()">
           <button type="button" (click)="ls.setLanguage('de'); checkBurgerMenu(); languageButton.focus()">
             Deutsch
           </button>

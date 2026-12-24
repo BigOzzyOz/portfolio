@@ -33,4 +33,18 @@ describe('HeaderComponent', () => {
     document.dispatchEvent(event);
     expect(component.languageBurger()).toBeFalse();
   });
+
+  it('should close the language menu on focus out', () => {
+    component.languageBurger.set(true);
+    const event = new FocusEvent('focusout', { relatedTarget: document.body });
+    fixture.nativeElement.querySelector('.language').dispatchEvent(event);
+    expect(component.languageBurger()).toBeFalse();
+  });
+
+  it('should stay open when focusing inside the language menu', () => {
+    component.languageBurger.set(true);
+    const event = new FocusEvent('focusout', { relatedTarget: fixture.nativeElement.querySelector('.language-menu button') });
+    fixture.nativeElement.querySelector('.language').dispatchEvent(event);
+    expect(component.languageBurger()).toBeTrue();
+  });
 });

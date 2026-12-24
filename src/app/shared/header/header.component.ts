@@ -40,6 +40,13 @@ export class HeaderComponent {
     this.burger = 'assets/icons/burger.png'
   }
 
+  closeLanguageMenuOnFocusOut(event: FocusEvent) {
+    const next = event.relatedTarget as HTMLElement | null;
+    if (next && !next.closest('.language')) {
+      this.languageBurger.set(false);
+    }
+  }
+
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: Event) {
     const target = event.target as HTMLElement;
@@ -57,4 +64,6 @@ export class HeaderComponent {
       this.languageButton()?.nativeElement.focus();
     }
   }
+
+
 }
