@@ -1,9 +1,10 @@
 <footer>
   <div class="top-footer">
-    <img class="logo" src="assets/img/logo_jhro.png" alt="logo" href="#">
-    <span>&copy; Jan Holtschke 2024</span>
-    <app-social-links></app-social-links>
+    <img class="logo" src="assets/img/logo_jhro.png" alt="">
+    <span>&copy; Jan Holtschke 2027</span>
+    <app-social-links />
   </div>
   <a class="a-text" href="imprint">{{ ls.footer[ls.language]['imprint']}}</a>
-  <a class="back-to-top" (click)="scroll.scrollTo('home', 120)"><img src="assets/icons/back-arrow.png" alt="arrow"></a>
+  <button type="button" class="back-to-top" (click)="scroll.scrollTo('home', 120)"><img
+      src="assets/icons/back-arrow.png" alt="back to top"></button>
 </footer>

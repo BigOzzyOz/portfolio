@@ -1,6 +1,5 @@
 
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
-import { ScrollService } from '../../services/scroll.service';
+import { Component, inject, HostListener, signal, WritableSignal, viewChild, ElementRef, computed } from '@angular/core';
 import { LanguageService } from '../../services/language.service';
 
 
@@ -8,39 +7,59 @@ import { LanguageService } from '../../services/language.service';
   selector: 'app-header',
   imports: [],
   templateUrl: './header.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./header.component.scss']
 })
 
 export class HeaderComponent {
   ls = inject(LanguageService);
-  scroll = inject(ScrollService);
 
-  srcLanguage: string = 'assets/icons/globe.png';
-  languageBurger: boolean = false;
-  burger: string = 'assets/icons/burger.png';
-  burgerMenu: boolean = false;
+  languageBurger: WritableSignal<boolean> = signal(false);
+  burgerMenu: WritableSignal<boolean> = signal(false);
+  burgerHover: WritableSignal<boolean> = signal(false);
+  burger = computed(() => {
+    if (this.burgerMenu()) return this.burgerHover() ? 'assets/icons/close-medium.png' : 'assets/icons/close-final.png';
+    return this.burgerHover() ? 'assets/icons/burger-transition.png' : 'assets/icons/burger.png';
+  });
   headerLinks: string[] = ['aboutMe', 'skills', 'portfolio', 'references', 'contact'];
-
+  languageButton = viewChild<ElementRef<HTMLButtonElement>>('languageButton');
+  burgerButton = viewChild<ElementRef<HTMLButtonElement>>('burgerButton');
 
   constructor() { }
 
-  toggleBurger(e: Event) {
-    if (e.type === 'mouseout') this.burger = this.burgerMenu ? 'assets/icons/close-final.png' : 'assets/icons/burger.png';
-    else if (e.type === 'mouseover') this.burger = this.burgerMenu ? 'assets/icons/close-medium.png' : 'assets/icons/burger-transition.png';
-    else if (e.type === 'click') {
-      this.burger = !this.burgerMenu ? 'assets/icons/close-medium.png' : 'assets/icons/burger-transition.png';
-      setTimeout(() => {
-        this.burgerMenu = !this.burgerMenu;
-        this.burger = this.burgerMenu ? 'assets/icons/close-final.png' : 'assets/icons/burger.png';
-      }, 125);
+  toggleBurger() {
+    this.burgerMenu.set(!this.burgerMenu());
+    this.burgerHover.set(false);
+  }
+
+  checkBurgerMenu() {
+    this.languageBurger.set(false);
+    this.burgerMenu.set(false);
+  }
+
+  closeLanguageMenuOnFocusOut(event: FocusEvent) {
+    const next = event.relatedTarget as HTMLElement | null;
+    if (next && !next.closest('.language')) {
+      this.languageBurger.set(false);
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event) {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.language')) this.languageBurger.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (this.burgerMenu() && !this.languageBurger()) {
+      this.burgerMenu.set(false);
+      this.burgerButton()?.nativeElement.focus();
+    }
+    if (this.languageBurger()) {
+      this.languageBurger.set(false);
+      this.languageButton()?.nativeElement.focus();
     }
   }
 
 
-  checkBurgerMenu() {
-    this.languageBurger = false;
-    this.burgerMenu = false;
-    this.burger = this.burgerMenu ? 'assets/icons/close-final.png' : 'assets/icons/burger.png'
-  }
 }
