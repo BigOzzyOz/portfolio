@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage, CommonModule } from '@angular/common';
 import { LanguageService } from '../../services/language.service';
-import { CommonModule } from '@angular/common';
 import { SocialLinksComponent } from "../../shared/social-links/social-links.component";
 import { ScrollService } from '../../services/scroll.service';
 
