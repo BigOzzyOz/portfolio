@@ -10,10 +10,18 @@ describe('ProjectComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ProjectComponent]
     })
-    .compileComponents();
-    
+      .compileComponents();
+
     fixture = TestBed.createComponent(ProjectComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('project', {
+      name: 'Test',
+      technologies: ['HTML', 'CSS', 'JavaScript'],
+      description: { 'en': 'Test description', 'de': 'Testbeschreibung' },
+      link: 'www.example.com',
+      gitLink: 'www.github.com',
+      img: '/src/assets/test-image.png'
+    });
     fixture.detectChanges();
   });
 
