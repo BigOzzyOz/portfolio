@@ -84,10 +84,4 @@ export class ProjectService {
     },
   ]
 
-  constructor() { }
-
-
-  openLink(link: string) {
-    window.open(link, '_blank');
-  }
 }
