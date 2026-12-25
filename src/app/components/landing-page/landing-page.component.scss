@@ -53,7 +53,10 @@
     bottom: -30dvh;
     width: 100dvw;
     height: 100%;
-    object-fit: fill;
+
+    img {
+      object-fit: cover;
+    }
   }
 }
 
