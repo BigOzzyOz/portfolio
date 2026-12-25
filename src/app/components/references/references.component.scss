@@ -128,25 +128,22 @@
     background-color: $background-color;
 
     img {
-      position: relative;
-      width: auto;
+      position: absolute;
+      inset: 0;
+      width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: all 125ms ease-in-out;
       border-radius: 50%;
       background-color: $background-color;
+      transform: scale(0);
 
+      &.active {
+        transform: scale(1);
+      }
 
-      &.img-after {
-        position: absolute;
-        top: 0;
-        left: 0;
-        transform-origin: center;
-        transform: scale(0);
-
-        &.animate {
-          animation: scale-up 1500ms ease-in-out 1 forwards;
-        }
+      &.animate {
+        z-index: 1;
+        animation: scale-up 1400ms ease-in-out 1 forwards;
       }
     }
 

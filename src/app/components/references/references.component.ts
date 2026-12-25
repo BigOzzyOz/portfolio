@@ -14,7 +14,7 @@ export class ReferencesComponent {
   ls = inject(LanguageService);
   ref = inject(ReferencesService);
 
-  nextImgSource: WritableSignal<string> = signal('');
+  targetIndex: WritableSignal<number> = signal(0);
   currentRefIndex: WritableSignal<number> = signal(0);
   animate: WritableSignal<boolean> = signal(false);
   animateLeft: WritableSignal<boolean> = signal(false);
@@ -70,7 +70,7 @@ export class ReferencesComponent {
 
   prepareChange(index: number) {
     this.timeOut ? clearTimeout(this.timeOut) : '';
-    this.nextImgSource.set(this.ref.references[index].img);
+    this.targetIndex.set(index);
     this.animate.set(true);
   }
 
