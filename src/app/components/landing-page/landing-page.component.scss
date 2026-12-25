@@ -221,7 +221,7 @@
 
     .photo-shadows {
       left: -64px;
-      
+
       img {
         object-fit: cover;
       }
@@ -277,6 +277,7 @@
 
     .photo-shadows {
       left: 0;
+
       img {
         object-fit: contain;
       }
@@ -332,6 +333,8 @@
     .photo-shadows {
       position: relative;
       width: auto;
+      aspect-ratio: 859 / 820;
+
       img {
         object-fit: cover;
       }
