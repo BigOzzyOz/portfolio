@@ -30,9 +30,7 @@
       text-align: center;
     }
 
-    &:hover,
-    &:focus {
-
+    &:hover {
       img {
         transform: translate(0, -16px);
         animation: slide-down 750ms ease-in-out forwards;
