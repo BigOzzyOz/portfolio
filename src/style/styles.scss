@@ -136,6 +136,7 @@ button,
 
   &.primary {
     background-color: $primary-color;
+    color: $background-color;
 
     &:hover {
       background-color: $secondary-color;
@@ -146,7 +147,6 @@ button,
 
     &:active {
       background-color: #fff;
-      color: $background-color;
       border: 1px solid #fff;
     }
   }
@@ -156,11 +156,12 @@ button,
 
     &:hover {
       background-color: $primary-color;
+      color: $background-color;
     }
 
     &:active {
       background-color: #fff;
-      color: $secondary-color;
+      color: $background-color;
       border: 1px solid #fff;
     }
   }
