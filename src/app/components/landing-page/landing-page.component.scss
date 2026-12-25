@@ -36,7 +36,10 @@
     height: 100%;
     max-width: 800px;
     max-height: 800px;
-    object-fit: contain;
+
+    img {
+      object-fit: contain;
+    }
   }
 
   .hero-image {
@@ -53,7 +56,10 @@
     bottom: -30dvh;
     width: 100dvw;
     height: 100%;
-    object-fit: fill;
+
+    img {
+      object-fit: cover;
+    }
   }
 }
 
@@ -215,7 +221,10 @@
 
     .photo-shadows {
       left: -64px;
-      object-fit: cover;
+
+      img {
+        object-fit: cover;
+      }
     }
 
     .hero-image {
@@ -268,7 +277,10 @@
 
     .photo-shadows {
       left: 0;
-      object-fit: contain;
+
+      img {
+        object-fit: contain;
+      }
     }
 
     .hero-image {
@@ -320,8 +332,12 @@
 
     .photo-shadows {
       position: relative;
-      width: unset;
-      object-fit: cover;
+      width: auto;
+      aspect-ratio: 859 / 820;
+
+      img {
+        object-fit: cover;
+      }
     }
   }
 
