@@ -1,5 +1,5 @@
 
-import { Component, inject, ChangeDetectionStrategy, computed, WritableSignal, signal } from '@angular/core';
+import { Component, inject, computed, WritableSignal, signal } from '@angular/core';
 import { LanguageService } from '../../../services/language.service';
 
 
@@ -7,7 +7,6 @@ import { LanguageService } from '../../../services/language.service';
   selector: 'app-skill-collection',
   imports: [],
   templateUrl: './skill-collection.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './skill-collection.component.scss'
 })
 
