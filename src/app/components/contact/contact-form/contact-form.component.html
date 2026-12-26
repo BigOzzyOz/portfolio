@@ -57,7 +57,7 @@
   <div class="button-field">
     <button class="primary" type="submit" [disabled]="sending">{{ls.contact[ls.language]['button']}}</button>
     <div class="error-field">
-      <span [class.error-message]="submitError">{{ls.contact[ls.language]['errorSend']}}</span>
+      <span [class.error-message]="submitError" role="alert">{{ls.contact[ls.language]['errorSend']}}</span>
     </div>
   </div>
 </form>

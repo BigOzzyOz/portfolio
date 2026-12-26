@@ -4,6 +4,7 @@ import { ContactDialogComponent } from './contact-dialog/contact-dialog.componen
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { LanguageService } from '../../../services/language.service';
+import * as Sentry from '@sentry/angular';
 
 @Component({
   selector: 'app-contact-form',
@@ -107,7 +108,7 @@ export class ContactFormComponent {
         error: (error) => {
           this.sending = false;
           this.submitError = true;
-          console.error(error);
+          Sentry.captureException(new Error(`Failed to submit contact form (HTTP ${error.status})`));
         },
       });
   }
