@@ -55,12 +55,13 @@
     </div>
   </div>
   <div class="button-field">
-    <button class="primary" type="submit" [attr.aria-disabled]="sending">{{ls.contact[ls.language]['button']}}</button>
+    <button class="primary" type="submit"
+      [attr.aria-disabled]="sending()">{{ls.contact[ls.language]['button']}}</button>
     <div class="error-field">
-      <span [class.error-message]="submitError" role="alert">{{ls.contact[ls.language]['errorSend']}}</span>
+      <span [class.error-message]="submitError()" role="alert">{{ls.contact[ls.language]['errorSend']}}</span>
     </div>
   </div>
 </form>
-@if(submitSuccess) {
-  <app-contact-dialog (closed)="submitSuccess = false" />
+@if(submitSuccess()) {
+  <app-contact-dialog (closed)="submitSuccess.set(false)" />
 }

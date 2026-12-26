@@ -1,16 +1,14 @@
-import { Component, inject, ChangeDetectionStrategy, signal, WritableSignal, ElementRef } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, Validators, ReactiveFormsModule } from '@angular/forms';
+import { Component, inject, signal, WritableSignal, ElementRef } from '@angular/core';
+import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ContactDialogComponent } from './contact-dialog/contact-dialog.component';
-import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { LanguageService } from '../../../services/language.service';
 import * as Sentry from '@sentry/angular';
 
 @Component({
   selector: 'app-contact-form',
-  imports: [FormsModule, ReactiveFormsModule, ContactDialogComponent, CommonModule],
+  imports: [ReactiveFormsModule, ContactDialogComponent],
   templateUrl: './contact-form.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './contact-form.component.scss'
 })
 
@@ -24,9 +22,9 @@ export class ContactFormComponent {
   errorPrivacy: WritableSignal<boolean> = signal(false);
   errorText: WritableSignal<boolean> = signal(false);
   errorEmail: WritableSignal<boolean> = signal(false);
-  submitSuccess: boolean = false;
-  sending: boolean = false;
-  submitError: boolean = false;
+  submitSuccess: WritableSignal<boolean> = signal(false);
+  sending: WritableSignal<boolean> = signal(false);
+  submitError: WritableSignal<boolean> = signal(false);
 
   contactMessage = new FormGroup({
     name: new FormControl('', [Validators.required, Validators.pattern('^[a-zA-ZäöüÄÖÜß\\s]+$'), Validators.minLength(3), Validators.maxLength(40)]),
@@ -52,7 +50,7 @@ export class ContactFormComponent {
 
 
   sendForm() {
-    if (this.sending) return;
+    if (this.sending()) return;
     if (this.contactMessage.invalid) {
       this.showError();
       this.focusFirstInvalidField();
@@ -90,25 +88,25 @@ export class ContactFormComponent {
 
 
   mailSuccess() {
-    this.submitSuccess = true;
+    this.submitSuccess.set(true);
     this.contactMessage.reset();
     this.resetBoolean();
   }
 
 
   submitToServer() {
-    this.sending = true;
-    this.submitError = false;
+    this.sending.set(true);
+    this.submitError.set(false);
     this.http
       .post(this.post.endPoint, this.post.body(this.contactMessage.value), this.post.options)
       .subscribe({
         next: () => {
-          this.sending = false;
+          this.sending.set(false);
           this.mailSuccess();
         },
         error: (error) => {
-          this.sending = false;
-          this.submitError = true;
+          this.sending.set(false);
+          this.submitError.set(true);
           Sentry.captureException(new Error(`Failed to submit contact form (HTTP ${error.status})`));
         },
       });

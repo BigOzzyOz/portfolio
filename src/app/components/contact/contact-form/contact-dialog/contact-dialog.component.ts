@@ -1,11 +1,10 @@
-import { Component, ElementRef, HostListener, inject, output, ChangeDetectionStrategy, afterNextRender, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, output, afterNextRender, viewChild } from '@angular/core';
 import { LanguageService } from '../../../../services/language.service';
 
 @Component({
   selector: 'app-contact-dialog',
   imports: [],
   templateUrl: './contact-dialog.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './contact-dialog.component.scss'
 })
 
