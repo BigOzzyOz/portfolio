@@ -6,7 +6,7 @@
 
     <div class="ref-text-container">
 
-      <div class="ref-info-container text-before" [class.animate-left-side]="animateRight()">
+      <div class="ref-info-container text-before" [class.animate-left-side]="animateRight()" aria-hidden="true">
 
         <div class="ref-text">
           {{ref.references[prevIndex()].ref[ls.language]}}
@@ -39,7 +39,7 @@
 
       </div>
 
-      <div class="ref-info-container text-click" [class.animate]="animateClick()">
+      <div class="ref-info-container text-click" [class.animate]="animateClick()" aria-hidden="true">
 
         <div class="ref-text">{{nextRef().ref[ls.language]}}</div>
 
@@ -53,7 +53,7 @@
 
       </div>
 
-      <div class="ref-info-container text-after" [class.animate-right-side]="animateLeft()">
+      <div class="ref-info-container text-after" [class.animate-right-side]="animateLeft()" aria-hidden="true">
 
         <div class="ref-text">
           {{ref.references[nextIndex()].ref[ls.language]}}
