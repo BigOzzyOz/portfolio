@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, signal, WritableSignal } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ContactDialogComponent } from './contact-dialog/contact-dialog.component';
 import { CommonModule } from '@angular/common';
@@ -18,10 +18,10 @@ export class ContactFormComponent {
   http = inject(HttpClient);
 
   mailTest: boolean = false;
-  errorPrivacy: boolean = false;
-  errorText: boolean = false;
-  errorEmail: boolean = false;
-  errorName: boolean = false;
+  errorName: WritableSignal<boolean> = signal(false);
+  errorPrivacy: WritableSignal<boolean> = signal(false);
+  errorText: WritableSignal<boolean> = signal(false);
+  errorEmail: WritableSignal<boolean> = signal(false);
   submitSuccess: boolean = false;
   sending: boolean = false;
   submitError: boolean = false;
@@ -56,18 +56,18 @@ export class ContactFormComponent {
 
 
   resetBoolean() {
-    this.errorName = false;
-    this.errorEmail = false;
-    this.errorText = false;
-    this.errorPrivacy = false;
+    this.errorName.set(false);
+    this.errorEmail.set(false);
+    this.errorText.set(false);
+    this.errorPrivacy.set(false);
   }
 
 
   showError() {
-    this.errorName = this.contactMessage.controls.name.invalid ? true : false;
-    this.errorEmail = this.contactMessage.controls.email.invalid ? true : false;
-    this.errorText = this.contactMessage.controls.message.invalid ? true : false;
-    this.errorPrivacy = this.contactMessage.controls.privacy.invalid ? true : false;
+    this.errorName.set(this.contactMessage.controls.name.invalid ? true : false);
+    this.errorEmail.set(this.contactMessage.controls.email.invalid ? true : false);
+    this.errorText.set(this.contactMessage.controls.message.invalid ? true : false);
+    this.errorPrivacy.set(this.contactMessage.controls.privacy.invalid ? true : false);
   }
 
 
@@ -110,13 +110,6 @@ export class ContactFormComponent {
 
   testMode() {
     return this.contactMessage.dirty && this.contactMessage.valid && this.mailTest;
-  }
-
-  checkValidation(error: boolean, validation: {}) {
-    if (!error) return false;
-    else if (error && validation) return false;
-    else if (error && !validation) return true;
-    else return true;
   }
 }
 

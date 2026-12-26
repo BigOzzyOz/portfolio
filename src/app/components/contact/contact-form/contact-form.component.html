@@ -2,29 +2,34 @@
   <div class="name-field">
     <label for="name" class="placeholder-label"
       [class.filled]="contactMessage.controls.name.value">{{ls.contact[ls.language]['placeholderName']}}</label>
-    <input id="name" type="text" name="name" formControlName="name" autocomplete="name">
+    @let nameInvalid=errorName() && contactMessage.controls.name.invalid;
+    <input id="name" type="text" name="name" formControlName="name" autocomplete="name"
+      [attr.aria-describedby]="nameInvalid ? 'errorName' : null" [attr.aria-invalid]="nameInvalid ? 'true' : 'false'">
     <div class="error-field">
-      <span
-        [class.error-message]="checkValidation(errorName, this.contactMessage.controls.name.valid)">{{ls.contact[ls.language]['errorName']}}</span>
-    </div>
+      <span id="errorName" [class.error-message]="nameInvalid">{{ls.contact[ls.language]['errorName']}}</span>
+  </div>
   </div>
   <div class="email-field">
     <label for="email" class="placeholder-label"
       [class.filled]="contactMessage.controls.email.value">{{ls.contact[ls.language]['placeholderEmail']}}</label>
-    <input id="email" type="email" name="email" formControlName="email" autocomplete="email">
+    @let emailInvalid=errorEmail() && contactMessage.controls.email.invalid;
+    <input id="email" type="email" name="email" formControlName="email" autocomplete="email"
+      [attr.aria-describedby]="emailInvalid ? 'errorEmail' : null" [attr.aria-invalid]="emailInvalid ? 'true' : 'false'">
     <div class="error-field">
-      <span
-        [class.error-message]="checkValidation(errorEmail, this.contactMessage.controls.email.valid)">{{ls.contact[ls.language]['errorEmail']}}</span>
-    </div>
+      <span id="errorEmail"
+        [class.error-message]="emailInvalid">{{ls.contact[ls.language]['errorEmail']}}</span>
+  </div>
   </div>
   <div class="message-field">
     <label for="message" class="placeholder-label"
       [class.filled]="contactMessage.controls.message.value">{{ls.contact[ls.language]['placeholderMessage']}}</label>
-    <textarea id="message" name="message" formControlName="message"></textarea>
+    @let textInvalid=errorText() && contactMessage.controls.message.invalid;
+    <textarea id="message" name="message" formControlName="message" 
+      [attr.aria-describedby]="textInvalid ? 'errorText' : null" [attr.aria-invalid]="textInvalid ? 'true' : 'false'"></textarea>
     <div class="error-field">
-      <span
-        [class.error-message]="checkValidation(errorText, this.contactMessage.controls.message.valid)">{{ls.contact[ls.language]['errorText']}}</span>
-    </div>
+      <span id="errorText"
+        [class.error-message]="textInvalid">{{ls.contact[ls.language]['errorText']}}</span>
+  </div>
   </div>
   <div class="hp-field" aria-hidden="true">
     <label for="website">Website</label>
@@ -42,11 +47,13 @@
         {{'' + ls.contact[ls.language]['privacy2']}}
       </span>
     </label>
-    <input type="checkbox" id="privacy" name="privacy" formControlName="privacy">
+    @let privacyInvalid=errorPrivacy() && contactMessage.controls.privacy.invalid;
+    <input type="checkbox" id="privacy" name="privacy" formControlName="privacy" 
+      [attr.aria-describedby]="privacyInvalid ? 'errorPrivacy' : null" [attr.aria-invalid]="privacyInvalid ? 'true' : 'false'">
     <div class="error-field">
-      <span
-        [class.error-message]="checkValidation(errorPrivacy, this.contactMessage.controls.privacy.valid) ">{{ls.contact[ls.language]['errorPrivacy']}}</span>
-    </div>
+      <span id="errorPrivacy"
+        [class.error-message]="privacyInvalid">{{ls.contact[ls.language]['errorPrivacy']}}</span>
+  </div>
   </div>
   <div class="button-field">
     <button class="primary" type="submit" [disabled]="sending">{{ls.contact[ls.language]['button']}}</button>
