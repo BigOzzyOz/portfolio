@@ -61,4 +61,6 @@
     </div>
   </div>
 </form>
-<app-contact-dialog [ngStyle]=" {'display': submitSuccess ? 'block' : 'none' }" (closed)="submitSuccess = false" />
+@if(submitSuccess) {
+  <app-contact-dialog (closed)="submitSuccess = false" />
+}

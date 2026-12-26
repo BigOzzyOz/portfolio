@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, inject, output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, output, ChangeDetectionStrategy, afterNextRender, viewChild } from '@angular/core';
 import { LanguageService } from '../../../../services/language.service';
 
 @Component({
@@ -11,23 +11,17 @@ import { LanguageService } from '../../../../services/language.service';
 
 export class ContactDialogComponent {
   ls = inject(LanguageService);
-  private elementRef = inject(ElementRef);
 
   closed = output<void>();
+  dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
 
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent) {
-    if (!this.elementRef.nativeElement.contains(event.target)) {
-      this.closeModal();
-    }
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape() {
-    this.closeModal();
+  constructor() {
+    afterNextRender(() => {
+      this.dialog()?.nativeElement.showModal();
+    });
   }
 
   closeModal() {
-    this.closed.emit();
+    this.dialog()?.nativeElement.close();
   }
 }

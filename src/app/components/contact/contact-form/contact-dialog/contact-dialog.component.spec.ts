@@ -21,25 +21,23 @@ describe('ContactDialogComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should report when it is closed by clicking OK', () => {
-    let closed = false;
-    component.closed.subscribe(() => closed = true);
+  it('should focus "okay" button when dialog is shown', () => {
+    const okButton: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+    expect(document.activeElement).toBe(okButton);
+  });
+
+  it('should close dialog when OK button is clicked', () => {
+    let dialog = fixture.nativeElement.querySelector('dialog');
+    expect(dialog.open).toBeTrue();
     fixture.nativeElement.querySelector('button').click();
-    expect(closed).toBeTrue();
+    expect(dialog.open).toBeFalse();
   });
 
-  it('should report when it is closed by clicking outside', () => {
+  it('should emit closed event when dialog is closed by any means', () => {
     let closed = false;
     component.closed.subscribe(() => closed = true);
-    document.body.click();
-    expect(closed).toBeTrue();
-  });
-
-  it('should report when it is closed by pressing Escape', () => {
-    let closed = false;
-    component.closed.subscribe(() => closed = true);
-    const event = new KeyboardEvent('keydown', { key: 'Escape' });
-    document.dispatchEvent(event);
+    const dialogElement: HTMLDialogElement = fixture.nativeElement.querySelector('dialog');
+    dialogElement.dispatchEvent(new Event('close'));
     expect(closed).toBeTrue();
   });
 });
