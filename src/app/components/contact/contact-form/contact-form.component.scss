@@ -182,7 +182,7 @@ button {
   font-size: 24px;
   font-weight: 400;
 
-  &:disabled {
+  &[aria-disabled="true"] {
     opacity: 0.6;
     cursor: wait;
   }

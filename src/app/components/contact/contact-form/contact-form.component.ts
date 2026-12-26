@@ -52,6 +52,7 @@ export class ContactFormComponent {
 
 
   sendForm() {
+    if (this.sending) return;
     if (this.contactMessage.invalid) {
       this.showError();
       this.focusFirstInvalidField();
