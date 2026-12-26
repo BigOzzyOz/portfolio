@@ -53,56 +53,61 @@
 
       </div>
 
-    <div class="ref-info-container text-after" [class.animate-right-side]="animateLeft()">
+      <div class="ref-info-container text-after" [class.animate-right-side]="animateLeft()">
 
-      <div class="ref-text">
-        {{ref.references[nextIndex()].ref[ls.language]}}
-      </div>
+        <div class="ref-text">
+          {{ref.references[nextIndex()].ref[ls.language]}}
+        </div>
 
-      <div class="ref-name-container">
+        <div class="ref-name-container">
 
-        <div class="o-line-name"></div>
+          <div class="o-line-name"></div>
 
-        <div class="ref-name">
-          {{ref.references[nextIndex()].name[ls.language]}}
+          <div class="ref-name">
+            {{ref.references[nextIndex()].name[ls.language]}}
+          </div>
+
         </div>
 
       </div>
 
     </div>
 
-  </div>
+    <div class="ref-img">
 
-  <div class="ref-img">
+      @for(ref of ref.references; track $index) {
 
-    @for(ref of ref.references; track $index) {
+        <img [src]="ref.img" alt="" [class.active]="$index === currentRefIndex()"
+          [class.animate]="animate() && $index === targetIndex()">
 
-      <img [src]="ref.img" alt="" [class.active]="$index === currentRefIndex()" [class.animate]="animate() && $index === targetIndex()">
-    
-    }
-    <div class="o-line-image"></div>
+      }
+      <div class="o-line-image"></div>
 
-  </div>
+    </div>
 
   </div>
 
   <div class="slider">
 
-    <div class="arrow-reverse">
-      <img src="assets/icons/arrow-ref.png" alt="arrow" (click)="next(prevIndex())">
-    </div>
+    <button type="button" class="arrow-reverse" (click)="next(prevIndex())"
+      aria-label="{{ls.references[ls.language]['previous']}}">
+      <img src="assets/icons/arrow-ref.png" alt="">
+    </button>
 
     @for(ref of ref.references; track $index) {
-      <div class="dot" (click)="click($index)">
-        <img [src]="ref.name === currentRef().name ? 'assets/icons/dot-active.png' : 'assets/icons/dot.png'" alt="dot">
-      </div>
+      <button type="button" class="dot" (click)="click($index)"
+        aria-label="{{ls.references[ls.language]['select']}} {{ $index + 1 }}"
+        [attr.aria-current]="$index === currentRefIndex()">
+        <img [src]="ref.name === currentRef().name ? 'assets/icons/dot-active.png' : 'assets/icons/dot.png'" alt="">
+      </button>
     }
 
-    <div class="arrow">
+    <button type="button" class="arrow" (click)="previous(nextIndex())"
+      aria-label="{{ls.references[ls.language]['next']}}">
 
-      <img src="assets/icons/arrow-ref.png" alt="arrow" (click)="previous(nextIndex())">
+      <img src="assets/icons/arrow-ref.png" alt="">
 
-    </div>
+    </button>
 
   </div>
 

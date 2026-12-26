@@ -118,10 +118,16 @@ export class LanguageService {
     'de': {
       'references': 'Erfolgreiche Referenzen',
       'view': 'Ansehen',
+      'next': 'Nächste Referenz',
+      'previous': 'Vorherige Referenz',
+      'select': 'Referenz'
     },
     "en": {
       'references': 'Successful references',
       'view': 'View',
+      'next': 'Next reference',
+      'previous': 'Previous reference',
+      'select': 'Reference'
     }
   }
 
