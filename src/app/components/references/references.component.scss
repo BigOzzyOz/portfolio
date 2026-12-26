@@ -183,12 +183,22 @@
   }
 
   .arrow:hover,
-  .arrow-reverse:hover {
+  .arrow-reverse:hover,
+  .pause:hover {
     border-color: $primary-color;
   }
 
   .arrow-reverse {
     transform: rotate(180deg);
+  }
+
+  .pause {
+    width: 42px;
+    height: 42px;
+
+    svg {
+      fill: $primary-color;
+    }
   }
 }
 
