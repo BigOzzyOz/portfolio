@@ -36,6 +36,9 @@
     <input id="website" type="text" name="website" formControlName="website" tabindex="-1" autocomplete="off">
   </div>
   <div class="privacy-field">
+    @let privacyInvalid=errorPrivacy() && contactMessage.controls.privacy.invalid;
+    <input type="checkbox" id="privacy" name="privacy" formControlName="privacy" 
+      [attr.aria-describedby]="privacyInvalid ? 'errorPrivacy' : null" [attr.aria-invalid]="privacyInvalid ? 'true' : 'false'">
     <label for="privacy">
       <div class="checkbox">
         <img
@@ -43,17 +46,13 @@
           alt="">
       </div>
       <span>{{ls.contact[ls.language]['privacy1'] + ' '}}
-        <a class="a-privacy" href="privacy">{{ls.contact[ls.language]['privacyLink']}}</a>
-        {{'' + ls.contact[ls.language]['privacy2']}}
-      </span>
+    <a class="a-privacy" href="privacy">{{ls.contact[ls.language]['privacyLink']}}</a>
+    {{'' + ls.contact[ls.language]['privacy2']}}
+    </span>
     </label>
-    @let privacyInvalid=errorPrivacy() && contactMessage.controls.privacy.invalid;
-    <input type="checkbox" id="privacy" name="privacy" formControlName="privacy" 
-      [attr.aria-describedby]="privacyInvalid ? 'errorPrivacy' : null" [attr.aria-invalid]="privacyInvalid ? 'true' : 'false'">
     <div class="error-field">
-      <span id="errorPrivacy"
-        [class.error-message]="privacyInvalid">{{ls.contact[ls.language]['errorPrivacy']}}</span>
-  </div>
+      <span id="errorPrivacy" [class.error-message]="privacyInvalid">{{ls.contact[ls.language]['errorPrivacy']}}</span>
+    </div>
   </div>
   <div class="button-field">
     <button class="primary" type="submit" [disabled]="sending">{{ls.contact[ls.language]['button']}}</button>
