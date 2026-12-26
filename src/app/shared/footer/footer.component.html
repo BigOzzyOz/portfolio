@@ -4,7 +4,10 @@
     <span>&copy; Jan Holtschke 2027</span>
     <app-social-links />
   </div>
-  <a class="a-text" href="imprint">{{ ls.footer[ls.language]['imprint']}}</a>
-  <button type="button" class="back-to-top" (click)="scroll.scrollTo('home', 120)"><img
-      src="assets/icons/back-arrow.png" alt="back to top"></button>
+  <div class="bottom-footer">
+    <a class="a-text" routerLink="/imprint">{{ ls.footer[ls.language]['imprint']}}</a>
+    <a class="a-text" routerLink="/privacy">{{ ls.footer[ls.language]['privacy']}}</a>
+    <button type="button" class="back-to-top" (click)="scroll.scrollTo('home', 120)"><img
+        src="assets/icons/back-arrow.png" alt="back to top"></button>
+  </div>
 </footer>

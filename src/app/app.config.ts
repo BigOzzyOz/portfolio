@@ -1,5 +1,5 @@
 import { ApplicationConfig, APP_INITIALIZER, ErrorHandler } from '@angular/core';
-import { provideRouter, TitleStrategy } from '@angular/router';
+import { provideRouter, TitleStrategy, withInMemoryScrolling } from '@angular/router';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { PageMetaService } from './services/page-meta.service';
@@ -9,7 +9,7 @@ import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideRouter(routes),
+    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
     { provide: TitleStrategy, useExisting: PageMetaService },
     provideHttpClient(withXhr()),
     {
