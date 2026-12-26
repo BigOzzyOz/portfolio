@@ -10,8 +10,8 @@ describe('ReferencesComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ReferencesComponent]
     })
-    .compileComponents();
-    
+      .compileComponents();
+
     fixture = TestBed.createComponent(ReferencesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -20,4 +20,18 @@ describe('ReferencesComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should change paused() after togglePaused() is called', () => {
+    const initialPaused = component.paused();
+    component.togglePaused();
+    expect(component.paused()).toBe(!initialPaused);
+  });
+
+  it('should not change targetIndex if animate is true', () => {
+    component.animate.set(true);
+    const initialTargetIndex = component.targetIndex();
+    component.click(2)
+    expect(component.targetIndex()).toBe(initialTargetIndex);
+  });
+
 });
