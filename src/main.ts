@@ -8,7 +8,7 @@ import { AppComponent } from './app/app.component';
 Sentry.init({
   enabled: !isDevMode(),
   dsn: "https://25eb801249cc0145370949066bd9c92e@o4510077623599104.ingest.de.sentry.io/4510082977366096",
-  sendDefaultPii: true
+  sendDefaultPii: false,
 });
 
 bootstrapApplication(AppComponent, { ...appConfig, providers: [provideZoneChangeDetection(), ...appConfig.providers] })
