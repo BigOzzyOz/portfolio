@@ -1,13 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { provideRouter, TitleStrategy, Router } from '@angular/router';
-import { ComponentFixture } from '@angular/core/testing';
 import { routes } from './app.routes';
 import { PageMetaService } from './services/page-meta.service';
 
 describe('AppComponent', () => {
-  let router: Router;
-  let fixture: ComponentFixture<AppComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -17,8 +14,6 @@ describe('AppComponent', () => {
       ],
       imports: [AppComponent],
     }).compileComponents();
-    fixture = TestBed.createComponent(AppComponent);
-    router = TestBed.inject(Router);
   });
 
   it('should create the app', () => {
