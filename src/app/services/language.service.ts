@@ -120,14 +120,18 @@ export class LanguageService {
       'view': 'Ansehen',
       'next': 'Nächste Referenz',
       'previous': 'Vorherige Referenz',
-      'select': 'Referenz'
+      'select': 'Referenz',
+      'play': 'Wechsel fortsetzen',
+      'pause': 'Wechsel pausieren'
     },
     "en": {
       'references': 'Successful references',
       'view': 'View',
       'next': 'Next reference',
       'previous': 'Previous reference',
-      'select': 'Reference'
+      'select': 'Reference',
+      'play': 'Resume switch',
+      'pause': 'Pause switch'
     }
   }
 
