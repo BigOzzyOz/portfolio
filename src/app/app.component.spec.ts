@@ -1,9 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { provideRouter, TitleStrategy } from '@angular/router';
+import { routes } from './app.routes';
+import { PageMetaService } from './services/page-meta.service';
 
 describe('AppComponent', () => {
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        { provide: TitleStrategy, useExisting: PageMetaService }
+      ],
       imports: [AppComponent],
     }).compileComponents();
   });

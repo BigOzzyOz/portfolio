@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { FooterComponent } from './footer.component';
+import { provideRouter, TitleStrategy } from '@angular/router';
+import { routes } from '../../app.routes';
+import { PageMetaService } from '../../services/page-meta.service';
 
 describe('FooterComponent', () => {
   let component: FooterComponent;
@@ -8,10 +10,14 @@ describe('FooterComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        { provide: TitleStrategy, useExisting: PageMetaService }
+      ],
       imports: [FooterComponent]
     })
-    .compileComponents();
-    
+      .compileComponents();
+
     fixture = TestBed.createComponent(FooterComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

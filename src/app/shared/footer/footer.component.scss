@@ -36,6 +36,18 @@ footer {
   }
 }
 
+.bottom-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+
+  a {
+    outline-offset: 2px;
+  }
+}
+
 .back-to-top {
   width: auto;
   height: auto;
@@ -80,6 +92,10 @@ footer {
       img {
         width: 96px;
       }
+    }
+
+    .bottom-footer {
+      align-items: center;
     }
   }
 }

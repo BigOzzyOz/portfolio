@@ -181,9 +181,11 @@ export class LanguageService {
   footer: { [key: string]: { [key: string]: string } } = {
     'de': {
       'imprint': 'Impressum',
+      'privacy': 'Datenschutzerklärung'
     },
     "en": {
       'imprint': 'Legal Notice',
+      'privacy': 'Privacy Policy'
     },
   }
 
