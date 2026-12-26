@@ -1,26 +1,26 @@
 <form [formGroup]="contactMessage" (ngSubmit)="sendForm()">
   <div class="name-field">
-    <label for="name"></label>
-    <input placeholder="{{ls.contact[ls.language]['placeholderName']}}" id="name" type="text" name="name"
-      formControlName="name" autocomplete="name">
+    <label for="name" class="placeholder-label"
+      [class.filled]="contactMessage.controls.name.value">{{ls.contact[ls.language]['placeholderName']}}</label>
+    <input id="name" type="text" name="name" formControlName="name" autocomplete="name">
     <div class="error-field">
       <span
         [class.error-message]="checkValidation(errorName, this.contactMessage.controls.name.valid)">{{ls.contact[ls.language]['errorName']}}</span>
     </div>
   </div>
   <div class="email-field">
-    <label for="email"></label>
-    <input placeholder="{{ls.contact[ls.language]['placeholderEmail']}}" id="email" type="email" name="email"
-      formControlName="email" autocomplete="email">
+    <label for="email" class="placeholder-label"
+      [class.filled]="contactMessage.controls.email.value">{{ls.contact[ls.language]['placeholderEmail']}}</label>
+    <input id="email" type="email" name="email" formControlName="email" autocomplete="email">
     <div class="error-field">
       <span
         [class.error-message]="checkValidation(errorEmail, this.contactMessage.controls.email.valid)">{{ls.contact[ls.language]['errorEmail']}}</span>
     </div>
   </div>
   <div class="message-field">
-    <label for="message"></label>
-    <textarea placeholder="{{ls.contact[ls.language]['placeholderMessage']}}" id="message" name="message"
-      formControlName="message"></textarea>
+    <label for="message" class="placeholder-label"
+      [class.filled]="contactMessage.controls.message.value">{{ls.contact[ls.language]['placeholderMessage']}}</label>
+    <textarea id="message" name="message" formControlName="message"></textarea>
     <div class="error-field">
       <span
         [class.error-message]="checkValidation(errorText, this.contactMessage.controls.message.valid)">{{ls.contact[ls.language]['errorText']}}</span>
