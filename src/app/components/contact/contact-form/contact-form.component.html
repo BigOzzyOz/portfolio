@@ -1,36 +1,44 @@
 <form [formGroup]="contactMessage" (ngSubmit)="sendForm()">
   <div class="name-field">
-    <label for="name"></label>
-    <input placeholder="{{ls.contact[ls.language]['placeholderName']}}" id="name" type="text" name="name"
-      formControlName="name" autocomplete="name">
+    <label for="name" class="placeholder-label"
+      [class.filled]="contactMessage.controls.name.value">{{ls.contact[ls.language]['placeholderName']}}</label>
+    @let nameInvalid=errorName() && contactMessage.controls.name.invalid;
+    <input id="name" type="text" name="name" formControlName="name" autocomplete="name"
+      [attr.aria-describedby]="nameInvalid ? 'errorName' : null" [attr.aria-invalid]="nameInvalid ? 'true' : 'false'">
     <div class="error-field">
-      <span
-        [class.error-message]="checkValidation(errorName, this.contactMessage.controls.name.valid)">{{ls.contact[ls.language]['errorName']}}</span>
-    </div>
+      <span id="errorName" [class.error-message]="nameInvalid">{{ls.contact[ls.language]['errorName']}}</span>
+  </div>
   </div>
   <div class="email-field">
-    <label for="email"></label>
-    <input placeholder="{{ls.contact[ls.language]['placeholderEmail']}}" id="email" type="email" name="email"
-      formControlName="email" autocomplete="email">
+    <label for="email" class="placeholder-label"
+      [class.filled]="contactMessage.controls.email.value">{{ls.contact[ls.language]['placeholderEmail']}}</label>
+    @let emailInvalid=errorEmail() && contactMessage.controls.email.invalid;
+    <input id="email" type="email" name="email" formControlName="email" autocomplete="email"
+      [attr.aria-describedby]="emailInvalid ? 'errorEmail' : null" [attr.aria-invalid]="emailInvalid ? 'true' : 'false'">
     <div class="error-field">
-      <span
-        [class.error-message]="checkValidation(errorEmail, this.contactMessage.controls.email.valid)">{{ls.contact[ls.language]['errorEmail']}}</span>
-    </div>
+      <span id="errorEmail"
+        [class.error-message]="emailInvalid">{{ls.contact[ls.language]['errorEmail']}}</span>
+  </div>
   </div>
   <div class="message-field">
-    <label for="message"></label>
-    <textarea placeholder="{{ls.contact[ls.language]['placeholderMessage']}}" id="message" name="message"
-      formControlName="message"></textarea>
+    <label for="message" class="placeholder-label"
+      [class.filled]="contactMessage.controls.message.value">{{ls.contact[ls.language]['placeholderMessage']}}</label>
+    @let textInvalid=errorText() && contactMessage.controls.message.invalid;
+    <textarea id="message" name="message" formControlName="message" 
+      [attr.aria-describedby]="textInvalid ? 'errorText' : null" [attr.aria-invalid]="textInvalid ? 'true' : 'false'"></textarea>
     <div class="error-field">
-      <span
-        [class.error-message]="checkValidation(errorText, this.contactMessage.controls.message.valid)">{{ls.contact[ls.language]['errorText']}}</span>
-    </div>
+      <span id="errorText"
+        [class.error-message]="textInvalid">{{ls.contact[ls.language]['errorText']}}</span>
+  </div>
   </div>
   <div class="hp-field" aria-hidden="true">
     <label for="website">Website</label>
     <input id="website" type="text" name="website" formControlName="website" tabindex="-1" autocomplete="off">
   </div>
   <div class="privacy-field">
+    @let privacyInvalid=errorPrivacy() && contactMessage.controls.privacy.invalid;
+    <input type="checkbox" id="privacy" name="privacy" formControlName="privacy" 
+      [attr.aria-describedby]="privacyInvalid ? 'errorPrivacy' : null" [attr.aria-invalid]="privacyInvalid ? 'true' : 'false'">
     <label for="privacy">
       <div class="checkbox">
         <img
@@ -38,21 +46,22 @@
           alt="">
       </div>
       <span>{{ls.contact[ls.language]['privacy1'] + ' '}}
-        <a class="a-privacy" href="privacy">{{ls.contact[ls.language]['privacyLink']}}</a>
-        {{'' + ls.contact[ls.language]['privacy2']}}
-      </span>
+    <a class="a-privacy" href="privacy">{{ls.contact[ls.language]['privacyLink']}}</a>
+    {{'' + ls.contact[ls.language]['privacy2']}}
+    </span>
     </label>
-    <input type="checkbox" id="privacy" name="privacy" formControlName="privacy">
     <div class="error-field">
-      <span
-        [class.error-message]="checkValidation(errorPrivacy, this.contactMessage.controls.privacy.valid) ">{{ls.contact[ls.language]['errorPrivacy']}}</span>
+      <span id="errorPrivacy" [class.error-message]="privacyInvalid">{{ls.contact[ls.language]['errorPrivacy']}}</span>
     </div>
   </div>
   <div class="button-field">
-    <button class="primary" type="submit" [disabled]="sending">{{ls.contact[ls.language]['button']}}</button>
+    <button class="primary" type="submit"
+      [attr.aria-disabled]="sending()">{{ls.contact[ls.language]['button']}}</button>
     <div class="error-field">
-      <span [class.error-message]="submitError">{{ls.contact[ls.language]['errorSend']}}</span>
+      <span [class.error-message]="submitError()" role="alert">{{ls.contact[ls.language]['errorSend']}}</span>
     </div>
   </div>
 </form>
-<app-contact-dialog [ngStyle]=" {'display': submitSuccess ? 'block' : 'none' }" (closed)="submitSuccess = false" />
+@if(submitSuccess()) {
+  <app-contact-dialog (closed)="submitSuccess.set(false)" />
+}
