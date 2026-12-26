@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy, signal, WritableSignal } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, signal, WritableSignal, ElementRef } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ContactDialogComponent } from './contact-dialog/contact-dialog.component';
 import { CommonModule } from '@angular/common';
@@ -16,6 +16,7 @@ import { LanguageService } from '../../../services/language.service';
 export class ContactFormComponent {
   ls = inject(LanguageService);
   http = inject(HttpClient);
+  private elementRef = inject(ElementRef);
 
   mailTest: boolean = false;
   errorName: WritableSignal<boolean> = signal(false);
@@ -50,7 +51,10 @@ export class ContactFormComponent {
 
 
   sendForm() {
-    if (this.contactMessage.invalid) this.showError();
+    if (this.contactMessage.invalid) {
+      this.showError();
+      this.focusFirstInvalidField();
+    }
     else this.sendMail();
   }
 
@@ -68,6 +72,12 @@ export class ContactFormComponent {
     this.errorEmail.set(this.contactMessage.controls.email.invalid ? true : false);
     this.errorText.set(this.contactMessage.controls.message.invalid ? true : false);
     this.errorPrivacy.set(this.contactMessage.controls.privacy.invalid ? true : false);
+  }
+
+  focusFirstInvalidField() {
+    const formElement: HTMLElement = this.elementRef.nativeElement;
+    const firstInvalidControl: HTMLElement | null = formElement.querySelector('input.ng-invalid, textarea.ng-invalid');
+    firstInvalidControl?.focus();
   }
 
 
