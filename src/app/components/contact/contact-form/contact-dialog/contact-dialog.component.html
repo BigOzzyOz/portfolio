@@ -1,4 +1,4 @@
-<div class="dialog" #dialog>
+<dialog class="dialog" #dialog closedby="any" (close)="closed.emit()">
   <p>{{ls.contact[ls.language]['dialog']}}</p>
   <button class="secondary" (click)="closeModal()">OK</button>
-</div>
+</dialog>
