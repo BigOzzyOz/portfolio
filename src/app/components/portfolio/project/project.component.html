@@ -1,12 +1,18 @@
-<div class="project" [class.disabled]="disabled" [class.reverse]="index % 2 === 1">
-  <img src="{{project.img}}" alt="{{project.name}}">
+<div class="project" [class.disabled]="disabled()" [class.reverse]="index() % 2 === 1">
+  <img src="{{project().img}}" alt="{{project().name}}">
   <div class="text">
-    <h3>{{project.name}}</h3>
-    <p class="tech">{{project.technologies.join(' | ')}}</p>
-    <p class="description">{{project.description[language]}}</p>
-    <div class="buttons">
-      <button class="primary" [disabled]="disabled" (click)="projectService.openLink(project.link)">Live test</button>
-      <button class="secondary" [disabled]="disabled" (click)="projectService.openLink(project.gitLink)">GitHub</button>
-    </div>
+    <h3>{{project().name}}</h3>
+    <p class="tech">{{project().technologies.join(' | ')}}</p>
+    <p class="description">{{project().description[ls.language]}}</p>
+
+    @if(!disabled()){
+      <div class="buttons">
+        <a class="primary btn" href="{{project().link}}" target="_blank" rel="noopener noreferrer"
+          [attr.aria-label]="'Live test ' + project().name">Live test</a>
+        <a class="secondary btn" href="{{project().gitLink}}" target="_blank" rel="noopener noreferrer"
+          [attr.aria-label]="'GitHub ' + project().name">GitHub</a>
+      </div>
+    }
+
   </div>
 </div>
