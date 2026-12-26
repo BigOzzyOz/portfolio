@@ -11,7 +11,7 @@
     <div class="o-line-small-right"></div>
   </h3>
   @for(project of projectService.doneProjects; track $index) {
-    <app-project [project]="project" [index]="$index" [disabled]="false" [language]="ls.language"></app-project>
+    <app-project [project]="project" [index]="$index" [disabled]="false" />
   }
   @if(projectService.currentProjects.length > 0) {
     <h3>{{ls.portfolio[ls.language]['headerCurrent']}}
@@ -19,8 +19,7 @@
       <div class="o-line-small-right"></div>
     </h3>
     @for(project of projectService.currentProjects; track $index) {
-      <app-project [project]="project" [index]="$index + projectService.doneProjects.length" [language]="ls.language"
-        [disabled]="true"></app-project>
+      <app-project [project]="project" [index]="$index + projectService.doneProjects.length" [disabled]="true" />
     }
   }
   @if(projectService.futureProjects.length > 0) {
@@ -31,7 +30,7 @@
     @for(project of projectService.futureProjects; track $index) {
       <app-project [project]="project"
         [index]="$index + projectService.doneProjects.length + projectService.currentProjects.length"
-        [language]="ls.language" [disabled]="true"></app-project>
+        [disabled]="true" />
     }
   }
   <div class="portfolio-shadow-container"></div>
