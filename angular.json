@@ -93,6 +93,11 @@
             "tsConfig": "tsconfig.spec.json",
             "browsers": [
               "chromiumHeadless"
+            ],
+            "coverageReporters": [
+              "text",
+              "html",
+              "lcovonly"
             ]
           }
         }
