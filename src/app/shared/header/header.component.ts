@@ -38,9 +38,7 @@ export class HeaderComponent {
 
   closeLanguageMenuOnFocusOut(event: FocusEvent) {
     const next = event.relatedTarget as HTMLElement | null;
-    if (next && !next.closest('.language')) {
-      this.languageBurger.set(false);
-    }
+    if (next && !next.closest('.language')) this.languageBurger.set(false);
   }
 
   @HostListener('document:click', ['$event'])
