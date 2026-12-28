@@ -43,6 +43,12 @@ describe('ContactFormComponent', () => {
     it('should have 4 error messages when form is invalid and focus is set to the first invalid field', () => {
         const firstInvalidField = fixture.nativeElement.querySelector('input.ng-invalid, textarea.ng-invalid');
         component.sendForm();
+        fixture.detectChanges();
+        for (const id of ['name', 'email', 'message', 'privacy']) {
+            const field = fixture.nativeElement.querySelector(`#${id}`).getAttribute('aria-invalid');
+            expect(field).toBe('true');
+        }
+        expect(fixture.nativeElement.querySelectorAll('.error-message').length).toBe(4);
         expect(component.errorName()).toBe(true);
         expect(component.errorEmail()).toBe(true);
         expect(component.errorText()).toBe(true);
@@ -69,5 +75,14 @@ describe('ContactFormComponent', () => {
         fixture.detectChanges();
         const error = fixture.nativeElement.querySelector('.error-message');
         expect(error).toBeTruthy();
+    });
+
+    it('should not send mail when mailTest is true', () => {
+        component.mailTest = true;
+        fillForm();
+        component.sendForm();
+        mockHttp.expectNone(component.post.endPoint);
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelector('dialog')).toBeTruthy();
     });
 });
