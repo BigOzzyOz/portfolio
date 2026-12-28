@@ -68,10 +68,10 @@ export class ContactFormComponent {
 
 
   showError() {
-    this.errorName.set(this.contactMessage.controls.name.invalid ? true : false);
-    this.errorEmail.set(this.contactMessage.controls.email.invalid ? true : false);
-    this.errorText.set(this.contactMessage.controls.message.invalid ? true : false);
-    this.errorPrivacy.set(this.contactMessage.controls.privacy.invalid ? true : false);
+    this.errorName.set(this.contactMessage.controls.name.invalid);
+    this.errorEmail.set(this.contactMessage.controls.email.invalid);
+    this.errorText.set(this.contactMessage.controls.message.invalid);
+    this.errorPrivacy.set(this.contactMessage.controls.privacy.invalid);
   }
 
   focusFirstInvalidField() {
