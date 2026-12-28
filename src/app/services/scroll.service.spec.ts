@@ -15,14 +15,14 @@ describe('ScrollService', () => {
         element.id = 'scrollTest';
         document.body.appendChild(element);
         const scrollSpy = vi.spyOn(window, 'scrollTo').mockReturnValue(undefined);
-        service.scrollOnPage('scrollTest');
+        service.scrollTo('scrollTest');
         expect(scrollSpy).toHaveBeenCalled();
         element.remove();
     });
 
     it('should ignore an unknown element', () => {
         const scrollSpy = vi.spyOn(window, 'scrollTo').mockReturnValue(undefined);
-        service.scrollOnPage('doesNotExist');
+        service.scrollTo('doesNotExist');
         expect(scrollSpy).not.toHaveBeenCalled();
     });
 });
