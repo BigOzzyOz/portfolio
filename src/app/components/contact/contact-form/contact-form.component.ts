@@ -27,7 +27,7 @@ export class ContactFormComponent {
   submitError: WritableSignal<boolean> = signal(false);
 
   contactMessage = new FormGroup({
-    name: new FormControl('', [Validators.required, Validators.pattern('^[a-zA-ZäöüÄÖÜß\\s]+$'), Validators.minLength(3), Validators.maxLength(40)]),
+    name: new FormControl('', [Validators.required, Validators.pattern(/^[\s'’´`.-]*\p{L}[\p{L}\s'’´`.-]*$/u), Validators.minLength(3), Validators.maxLength(40)]),
     email: new FormControl('', [Validators.email, Validators.required, Validators.pattern('[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$')]),
     message: new FormControl('', [Validators.required, Validators.minLength(4),
     Validators.maxLength(1000)]),

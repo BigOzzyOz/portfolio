@@ -85,4 +85,14 @@ describe('ContactFormComponent', () => {
         fixture.detectChanges();
         expect(fixture.nativeElement.querySelector('dialog')).toBeTruthy();
     });
+
+    it.each(['Müller-Schmidt', 'José', "O'Brien", "'t Hooft"])('should accept the name %s', (name) => {
+        component.contactMessage.controls.name.setValue(name);
+        expect(component.contactMessage.controls.name.valid).toBe(true);
+    });
+
+    it.each(['<div>', '<script>', '<img src=x onerror=alert(1)>', 'Jan123', '-.-'])('should reject the name %s', (name) => {
+        component.contactMessage.controls.name.setValue(name);
+        expect(component.contactMessage.controls.name.valid).toBe(false);
+    });
 });
