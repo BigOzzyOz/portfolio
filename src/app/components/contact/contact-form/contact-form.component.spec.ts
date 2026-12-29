@@ -1,7 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { By } from '@angular/platform-browser';
+import { vi } from 'vitest';
 
 import { ContactFormComponent } from './contact-form.component';
+import { ContactDialogComponent } from './contact-dialog/contact-dialog.component';
 
 describe('ContactFormComponent', () => {
     let component: ContactFormComponent;
@@ -38,6 +41,23 @@ describe('ContactFormComponent', () => {
 
     it('should create', () => {
         expect(component).toBeTruthy();
+    });
+
+    it('should call sendForm when the form is submitted', () => {
+        const sendForm = vi.spyOn(component, 'sendForm');
+        const form = fixture.debugElement.query(By.css('form'));
+        form.triggerEventHandler('submit', new SubmitEvent('submit'));
+        expect(sendForm).toHaveBeenCalledTimes(1);
+    });
+
+    it('should hide the dialog when it emits closed', () => {
+        component.submitSuccess.set(true);
+        fixture.detectChanges();
+        const dialog = fixture.debugElement.query(By.directive(ContactDialogComponent));
+        dialog.triggerEventHandler('closed');
+        fixture.detectChanges();
+        expect(component.submitSuccess()).toBe(false);
+        expect(fixture.debugElement.query(By.directive(ContactDialogComponent))).toBeNull();
     });
 
     it('should have 4 error messages when form is invalid and focus is set to the first invalid field', () => {
