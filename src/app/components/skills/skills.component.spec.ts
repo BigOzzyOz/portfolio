@@ -40,4 +40,11 @@ describe('SkillsComponent', () => {
     fixture.detectChanges();
     expect(icon.getAttribute('src')).toBe(normal);
   });
+
+  it('should scroll to contact section', () => {
+    const contactButton = fixture.nativeElement.querySelector('.bottom-skill .primary');
+    const scrollSpy = vi.spyOn(component.scroll, 'scrollTo').mockImplementation(() => { });
+    contactButton.dispatchEvent(new Event('click'));
+    expect(scrollSpy).toHaveBeenCalled();
+  });
 });
