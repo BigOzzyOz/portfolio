@@ -21,7 +21,10 @@ export class HeaderComponent {
     return this.burgerHover() ? 'assets/icons/burger-transition.png' : 'assets/icons/burger.png';
   });
   headerLinks: string[] = ['aboutMe', 'skills', 'portfolio', 'references', 'contact'];
-  languageButton = viewChild<ElementRef<HTMLButtonElement>>('languageButton');
+  languageButton = viewChild<ElementRef<HTMLButtonElement>>(
+    /* v8 ignore next -- Angular query initializer is mis-mapped by V8 coverage. */
+    'languageButton'
+  );
   burgerButton = viewChild<ElementRef<HTMLButtonElement>>('burgerButton');
 
   constructor() { }
