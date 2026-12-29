@@ -98,7 +98,12 @@
               "text",
               "html",
               "lcovonly"
-            ]
+            ],
+            "coverageThresholds": {
+              "statements": 95,
+              "branches": 95,
+              "lines": 95
+            }
           }
         }
       }
