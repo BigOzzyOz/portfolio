@@ -83,7 +83,7 @@ export class ContactFormComponent {
 
   sendMail() {
     if (this.prodMode()) this.submitToServer();
-    else if (this.testMode()) this.mailSuccess();
+    if (this.testMode()) this.mailSuccess();
   }
 
 
