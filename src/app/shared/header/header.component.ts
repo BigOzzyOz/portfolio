@@ -7,7 +7,7 @@ import { LanguageService } from '../../services/language.service';
   selector: 'app-header',
   imports: [],
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss']
+  styleUrl: './header.component.scss'
 })
 
 export class HeaderComponent {
@@ -17,11 +17,14 @@ export class HeaderComponent {
   burgerMenu: WritableSignal<boolean> = signal(false);
   burgerHover: WritableSignal<boolean> = signal(false);
   burger = computed(() => {
-    if (this.burgerMenu()) return this.burgerHover() ? 'assets/icons/close-medium.png' : 'assets/icons/close-final.png';
-    return this.burgerHover() ? 'assets/icons/burger-transition.png' : 'assets/icons/burger.png';
+    if (this.burgerMenu()) return this.burgerHover() ? 'assets/icons/close-medium.svg' : 'assets/icons/close-final.svg';
+    return this.burgerHover() ? 'assets/icons/burger-transition.svg' : 'assets/icons/burger.svg';
   });
   headerLinks: string[] = ['aboutMe', 'skills', 'portfolio', 'references', 'contact'];
-  languageButton = viewChild<ElementRef<HTMLButtonElement>>('languageButton');
+  languageButton = viewChild<ElementRef<HTMLButtonElement>>(
+    /* v8 ignore next -- Angular query initializer is mis-mapped by V8 coverage. */
+    'languageButton'
+  );
   burgerButton = viewChild<ElementRef<HTMLButtonElement>>('burgerButton');
 
   constructor() { }
@@ -38,9 +41,7 @@ export class HeaderComponent {
 
   closeLanguageMenuOnFocusOut(event: FocusEvent) {
     const next = event.relatedTarget as HTMLElement | null;
-    if (next && !next.closest('.language')) {
-      this.languageBurger.set(false);
-    }
+    if (next && !next.closest('.language')) this.languageBurger.set(false);
   }
 
   @HostListener('document:click', ['$event'])

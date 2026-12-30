@@ -27,7 +27,7 @@ export class ContactFormComponent {
   submitError: WritableSignal<boolean> = signal(false);
 
   contactMessage = new FormGroup({
-    name: new FormControl('', [Validators.required, Validators.pattern('^[a-zA-ZäöüÄÖÜß\\s]+$'), Validators.minLength(3), Validators.maxLength(40)]),
+    name: new FormControl('', [Validators.required, Validators.pattern(/^[\s'’´`.-]*\p{L}[\p{L}\s'’´`.-]*$/u), Validators.minLength(3), Validators.maxLength(40)]),
     email: new FormControl('', [Validators.email, Validators.required, Validators.pattern('[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$')]),
     message: new FormControl('', [Validators.required, Validators.minLength(4),
     Validators.maxLength(1000)]),
@@ -55,7 +55,7 @@ export class ContactFormComponent {
       this.showError();
       this.focusFirstInvalidField();
     }
-    else this.sendMail();
+    else this.mailTest ? this.mailSuccess() : this.submitToServer();
   }
 
 
@@ -68,10 +68,10 @@ export class ContactFormComponent {
 
 
   showError() {
-    this.errorName.set(this.contactMessage.controls.name.invalid ? true : false);
-    this.errorEmail.set(this.contactMessage.controls.email.invalid ? true : false);
-    this.errorText.set(this.contactMessage.controls.message.invalid ? true : false);
-    this.errorPrivacy.set(this.contactMessage.controls.privacy.invalid ? true : false);
+    this.errorName.set(this.contactMessage.controls.name.invalid);
+    this.errorEmail.set(this.contactMessage.controls.email.invalid);
+    this.errorText.set(this.contactMessage.controls.message.invalid);
+    this.errorPrivacy.set(this.contactMessage.controls.privacy.invalid);
   }
 
   focusFirstInvalidField() {
@@ -79,13 +79,6 @@ export class ContactFormComponent {
     const firstInvalidControl: HTMLElement | null = formElement.querySelector('input.ng-invalid, textarea.ng-invalid');
     firstInvalidControl?.focus();
   }
-
-
-  sendMail() {
-    if (this.prodMode()) this.submitToServer();
-    else if (this.testMode()) this.mailSuccess();
-  }
-
 
   mailSuccess() {
     this.submitSuccess.set(true);
@@ -110,16 +103,6 @@ export class ContactFormComponent {
           Sentry.captureException(new Error(`Failed to submit contact form (HTTP ${error.status})`));
         },
       });
-  }
-
-
-  prodMode() {
-    return this.contactMessage.dirty && this.contactMessage.valid && !this.mailTest;
-  }
-
-
-  testMode() {
-    return this.contactMessage.dirty && this.contactMessage.valid && this.mailTest;
   }
 }
 

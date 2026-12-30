@@ -87,27 +87,23 @@
           }
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
+            "buildTarget": "portfolio:build:development",
             "tsConfig": "tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              "src/favicon.ico",
-              "src/assets"
+            "browsers": [
+              "chromiumHeadless"
             ],
-            "styles": [
-              "src/style/styles.scss"
+            "coverageReporters": [
+              "text",
+              "html",
+              "lcovonly"
             ],
-                        "stylePreprocessorOptions": {
-              "includePaths": [
-                "src/style"
-              ]
-            },
-            "scripts": []
+            "coverageThresholds": {
+              "statements": 95,
+              "branches": 95,
+              "lines": 95
+            }
           }
         }
       }

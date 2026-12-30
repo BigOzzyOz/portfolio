@@ -12,7 +12,11 @@ export class ContactDialogComponent {
   ls = inject(LanguageService);
 
   closed = output<void>();
-  dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
+  dialog = viewChild<ElementRef<HTMLDialogElement>>(
+    /* v8 ignore next -- Angular query initializer is mis-mapped by V8 coverage. */
+    'dialog'
+  );
+
 
   constructor() {
     afterNextRender(() => {

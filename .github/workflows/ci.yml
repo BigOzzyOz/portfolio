@@ -12,18 +12,21 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Use Node.js 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
 
       - name: Install dependencies
         run: npm ci
+        
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
 
       - name: Run unit tests
-        run: npm test -- --watch=false --browsers=ChromeHeadless
+        run: npm test -- --watch=false --coverage
 
       - name: Build Angular app
         run: npm run build -- --configuration production
@@ -49,6 +52,7 @@ jobs:
 
       - name: Deploy with lftp (sync)
         if: github.event_name == 'push'
+        timeout-minutes: 10
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}

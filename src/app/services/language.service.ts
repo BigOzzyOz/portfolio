@@ -130,8 +130,8 @@ export class LanguageService {
       'next': 'Next reference',
       'previous': 'Previous reference',
       'select': 'Reference',
-      'play': 'Resume switch',
-      'pause': 'Pause switch'
+      'play': 'Resume rotation',
+      'pause': 'Pause rotation'
     }
   }
 
