@@ -55,7 +55,7 @@ export class ContactFormComponent {
       this.showError();
       this.focusFirstInvalidField();
     }
-    else this.sendMail();
+    else this.mailTest ? this.mailSuccess() : this.submitToServer();
   }
 
 
@@ -80,13 +80,6 @@ export class ContactFormComponent {
     firstInvalidControl?.focus();
   }
 
-
-  sendMail() {
-    if (this.prodMode()) this.submitToServer();
-    if (this.testMode()) this.mailSuccess();
-  }
-
-
   mailSuccess() {
     this.submitSuccess.set(true);
     this.contactMessage.reset();
@@ -110,16 +103,6 @@ export class ContactFormComponent {
           Sentry.captureException(new Error(`Failed to submit contact form (HTTP ${error.status})`));
         },
       });
-  }
-
-
-  prodMode() {
-    return this.contactMessage.dirty && this.contactMessage.valid && !this.mailTest;
-  }
-
-
-  testMode() {
-    return this.contactMessage.dirty && this.contactMessage.valid && this.mailTest;
   }
 }
 
