@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-footer',
   imports: [SocialLinksComponent, RouterLink],
   templateUrl: './footer.component.html',
-  styleUrls: ['./../../../style/styles.scss', './footer.component.scss',]
+  styleUrl: './footer.component.scss'
 })
 
 export class FooterComponent {

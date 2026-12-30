@@ -7,7 +7,7 @@ import { LanguageService } from '../../services/language.service';
   selector: 'app-header',
   imports: [],
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss']
+  styleUrl: './header.component.scss'
 })
 
 export class HeaderComponent {
