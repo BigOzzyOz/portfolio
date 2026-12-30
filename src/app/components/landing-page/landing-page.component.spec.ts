@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { LandingPageComponent } from './landing-page.component';
 
 describe('LandingPageComponent', () => {
@@ -10,8 +9,8 @@ describe('LandingPageComponent', () => {
     await TestBed.configureTestingModule({
       imports: [LandingPageComponent]
     })
-    .compileComponents();
-    
+      .compileComponents();
+
     fixture = TestBed.createComponent(LandingPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
@@ -19,5 +18,12 @@ describe('LandingPageComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should scroll to contact section', () => {
+    const contactButton = fixture.nativeElement.querySelector('.hero-text-container .primary');
+    const scrollSpy = vi.spyOn(component.scroll, 'scrollTo').mockImplementation(() => { });
+    contactButton.dispatchEvent(new Event('click'));
+    expect(scrollSpy).toHaveBeenCalledWith('contact');
   });
 });

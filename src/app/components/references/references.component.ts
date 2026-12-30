@@ -72,7 +72,7 @@ export class ReferencesComponent {
 
 
   prepareChange(index: number) {
-    this.timeOut ? clearTimeout(this.timeOut) : '';
+    clearTimeout(this.timeOut);
     this.targetIndex.set(index);
     this.animate.set(true);
   }
