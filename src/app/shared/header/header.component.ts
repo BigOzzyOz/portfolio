@@ -17,8 +17,8 @@ export class HeaderComponent {
   burgerMenu: WritableSignal<boolean> = signal(false);
   burgerHover: WritableSignal<boolean> = signal(false);
   burger = computed(() => {
-    if (this.burgerMenu()) return this.burgerHover() ? 'assets/icons/close-medium.png' : 'assets/icons/close-final.png';
-    return this.burgerHover() ? 'assets/icons/burger-transition.png' : 'assets/icons/burger.png';
+    if (this.burgerMenu()) return this.burgerHover() ? 'assets/icons/close-medium.svg' : 'assets/icons/close-final.svg';
+    return this.burgerHover() ? 'assets/icons/burger-transition.svg' : 'assets/icons/burger.svg';
   });
   headerLinks: string[] = ['aboutMe', 'skills', 'portfolio', 'references', 'contact'];
   languageButton = viewChild<ElementRef<HTMLButtonElement>>(
