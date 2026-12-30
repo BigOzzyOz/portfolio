@@ -87,7 +87,8 @@ app-project {
 .portfolio-shadow-container {
   position: absolute;
   top: 50%;
-  left: -350px;
+  transform: translateY(-25%);
+  left: -400px;
   width: 800px;
   height: 800px;
   z-index: -1;
@@ -140,6 +141,7 @@ app-project {
   }
 
   .portfolio-shadow-container {
+    transform: translateY(-50%);
     left: -550px
   }
 }
