@@ -91,21 +91,21 @@
 
     <button type="button" class="arrow-reverse" (click)="next(prevIndex())"
       aria-label="{{ls.references[ls.language]['previous']}}">
-      <img src="assets/icons/arrow-ref.png" alt="">
+      <img src="assets/icons/arrow-ref.svg" alt="">
     </button>
 
     @for(ref of ref.references; track $index) {
       <button type="button" class="dot" (click)="click($index)"
         aria-label="{{ls.references[ls.language]['select']}} {{ $index + 1 }}"
         [attr.aria-current]="$index === currentRefIndex()">
-        <img [src]="ref.name === currentRef().name ? 'assets/icons/dot-active.png' : 'assets/icons/dot.png'" alt="">
+        <img [src]="ref.name === currentRef().name ? 'assets/icons/dot-active.svg' : 'assets/icons/dot.svg'" alt="">
       </button>
     }
 
     <button type="button" class="arrow" (click)="previous(nextIndex())"
       aria-label="{{ls.references[ls.language]['next']}}">
 
-      <img src="assets/icons/arrow-ref.png" alt="">
+      <img src="assets/icons/arrow-ref.svg" alt="">
 
     </button>
 

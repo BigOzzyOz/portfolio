@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, TitleStrategy } from '@angular/router';
-
 import { routes } from '../app.routes';
 import { LanguageService } from './language.service';
 import { PageMetaService } from './page-meta.service';
@@ -36,5 +35,17 @@ describe('PageMetaService', () => {
     TestBed.tick();
     expect(document.title).toBe('Privacy Policy | Jan Holtschke');
     expect(document.documentElement.lang).toBe('en');
+  });
+
+  it('should use the home title when the route has no title', async () => {
+    await router.navigateByUrl('/privacy');
+    TestBed.tick();
+    const service = TestBed.inject(PageMetaService);
+    vi.spyOn(service, 'buildTitle').mockReturnValue(undefined);
+
+    service.updateTitle(router.routerState.snapshot);
+    TestBed.tick();
+
+    expect(document.title).toBe('Jan Holtschke | Fullstack Developer');
   });
 });

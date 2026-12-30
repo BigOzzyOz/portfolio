@@ -18,7 +18,7 @@ export class ProjectService {
       },
       link: 'https://videoflix.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/videoflix',
-      img: 'assets/img/videoflix.png'
+      img: 'assets/img/videoflix.webp'
     },
     {
       name: 'Join',
@@ -29,7 +29,7 @@ export class ProjectService {
       },
       link: 'https://join.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/join',
-      img: 'assets/img/join.png'
+      img: 'assets/img/join.webp'
     },
     {
       name: 'DA Bubble',
@@ -40,18 +40,18 @@ export class ProjectService {
       },
       link: 'https://da-bubble.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/da-bubble',
-      img: 'assets/img/da-bubble.png'
+      img: 'assets/img/da-bubble.webp'
     },
     {
       name: 'Coderr',
       technologies: ['Django REST Framework', 'PostgreSQL', 'Linux (Nginx, Gunicorn)'],
       description: {
-        'de': 'Das reine Backend für ein Social-Media-Netzwerk. Dieses Projekt stellt das Verständnis von API-Design und Datenbank-Modellierung unter Beweis. Implementierung einer robusten REST-API mit Custom Views, komplexen Many-to-Many-Beziehungen und korrekter Authentifizierung.',
-        'en': 'The pure backend for a social media network. This project demonstrates proficiency in API design and database modeling. It implements a robust REST API with custom views, complex many-to-many relationships, and correct authentication.',
+        'de': 'Das reine Backend für eine Freelancer-Plattform inspiriert von Fiverr. Dieses Projekt stellt das Verständnis von API-Design und Datenbank-Modellierung unter Beweis. Implementierung einer robusten REST-API mit Custom Views, komplexen Many-to-Many-Beziehungen und korrekter Authentifizierung.',
+        'en': 'The pure backend for a freelancer platform inspired by Fiverr. This project demonstrates proficiency in API design and database modeling. It implements a robust REST API with custom views, complex many-to-many relationships, and correct authentication.',
       },
       link: 'https://coderr.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/be-coderr',
-      img: 'assets/img/coderr.png'
+      img: 'assets/img/coderr.webp'
     },
     {
       name: 'Sharkie',
@@ -62,7 +62,7 @@ export class ProjectService {
       },
       link: 'https://sharkie.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/sharkie_game',
-      img: 'assets/img/sharkie.png'
+      img: 'assets/img/sharkie.webp'
     },
   ]
 
@@ -80,7 +80,7 @@ export class ProjectService {
       },
       link: 'https://pokedex.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/pokedex',
-      img: 'assets/img/pokedex.png'
+      img: 'assets/img/pokedex.webp'
     },
   ]
 

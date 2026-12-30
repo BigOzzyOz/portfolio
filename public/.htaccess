@@ -8,3 +8,20 @@ RewriteRule ^.*$ - [NC,L]
 
 # Everything else goes to Angular
 RewriteRule ^(.*) /index.html [NC,L]
+
+
+# Browser cache
+<IfModule mod_headers.c>
+  # Default: always check for a new version
+  Header set Cache-Control "no-cache"
+
+  # Images and icons without a hash: one week
+  <FilesMatch "\.(webp|png|jpg|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  # Files with a hash in their name: one year
+  <FilesMatch "-[A-Z0-9]{8}\.(js|css|woff2|webp|png)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
