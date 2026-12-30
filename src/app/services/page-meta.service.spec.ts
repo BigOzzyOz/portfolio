@@ -1,7 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router, TitleStrategy } from '@angular/router';
-import { vi } from 'vitest';
-
 import { routes } from '../app.routes';
 import { LanguageService } from './language.service';
 import { PageMetaService } from './page-meta.service';

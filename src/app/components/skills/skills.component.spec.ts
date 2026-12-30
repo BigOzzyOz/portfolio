@@ -45,6 +45,6 @@ describe('SkillsComponent', () => {
     const contactButton = fixture.nativeElement.querySelector('.bottom-skill .primary');
     const scrollSpy = vi.spyOn(component.scroll, 'scrollTo').mockImplementation(() => { });
     contactButton.dispatchEvent(new Event('click'));
-    expect(scrollSpy).toHaveBeenCalled();
+    expect(scrollSpy).toHaveBeenCalledWith('contact');
   });
 });

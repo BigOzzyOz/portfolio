@@ -1,8 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { By } from '@angular/platform-browser';
-import { vi } from 'vitest';
-
 import { ContactFormComponent } from './contact-form.component';
 import { ContactDialogComponent } from './contact-dialog/contact-dialog.component';
 
@@ -111,7 +109,7 @@ describe('ContactFormComponent', () => {
         expect(component.contactMessage.controls.name.valid).toBe(true);
     });
 
-    it.each(['<div>', '<script>', '<img src=x onerror=alert(1)>', 'Jan123', '-.-'])('should reject the name %s', (name) => {
+    it.each(['<div>', '<script>', '<img src=x onerror=alert(1)>', 'Jan123', '-.-', '   '])('should reject the name %s', (name) => {
         component.contactMessage.controls.name.setValue(name);
         expect(component.contactMessage.controls.name.valid).toBe(false);
     });

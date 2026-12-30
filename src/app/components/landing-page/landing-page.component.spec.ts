@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { vi } from 'vitest';
 import { LandingPageComponent } from './landing-page.component';
 
 describe('LandingPageComponent', () => {
@@ -25,6 +24,6 @@ describe('LandingPageComponent', () => {
     const contactButton = fixture.nativeElement.querySelector('.hero-text-container .primary');
     const scrollSpy = vi.spyOn(component.scroll, 'scrollTo').mockImplementation(() => { });
     contactButton.dispatchEvent(new Event('click'));
-    expect(scrollSpy).toHaveBeenCalled();
+    expect(scrollSpy).toHaveBeenCalledWith('contact');
   });
 });
