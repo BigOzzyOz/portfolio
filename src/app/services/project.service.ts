@@ -18,7 +18,7 @@ export class ProjectService {
       },
       link: 'https://videoflix.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/videoflix',
-      img: 'assets/img/videoflix.png'
+      img: 'assets/img/videoflix.webp'
     },
     {
       name: 'Join',
@@ -29,7 +29,7 @@ export class ProjectService {
       },
       link: 'https://join.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/join',
-      img: 'assets/img/join.png'
+      img: 'assets/img/join.webp'
     },
     {
       name: 'DA Bubble',
@@ -40,7 +40,7 @@ export class ProjectService {
       },
       link: 'https://da-bubble.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/da-bubble',
-      img: 'assets/img/da-bubble.png'
+      img: 'assets/img/da-bubble.webp'
     },
     {
       name: 'Coderr',
@@ -51,7 +51,7 @@ export class ProjectService {
       },
       link: 'https://coderr.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/be-coderr',
-      img: 'assets/img/coderr.png'
+      img: 'assets/img/coderr.webp'
     },
     {
       name: 'Sharkie',
@@ -62,7 +62,7 @@ export class ProjectService {
       },
       link: 'https://sharkie.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/sharkie_game',
-      img: 'assets/img/sharkie.png'
+      img: 'assets/img/sharkie.webp'
     },
   ]
 
@@ -80,7 +80,7 @@ export class ProjectService {
       },
       link: 'https://pokedex.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/pokedex',
-      img: 'assets/img/pokedex.png'
+      img: 'assets/img/pokedex.webp'
     },
   ]
 
