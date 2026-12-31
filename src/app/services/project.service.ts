@@ -57,8 +57,8 @@ export class ProjectService {
       name: 'Sharkie',
       technologies: ['JavaScript', 'HTML Canvas', 'CSS'],
       description: {
-        'de': 'Ein 2D-Jump-and-Run-Spiel. Das Hauptziel war die Demonstration fortgeschrittener Objektorientierter Programmierung (OOP) in JavaScript. Das Projekt beweist die Fähigkeit zur Strukturierung komplexer Logik durch Klassen, Kapselung und Vererbung essentielle Fähigkeiten für jede große Codebasis.',
-        'en': 'A 2D jump-and-run game. The main goal was to demonstrate advanced Object-Oriented Programming (OOP) in JavaScript. The project proves the ability to structure complex logic using classes, encapsulation, and inheritance essential skills for any large codebase.',
+        'de': 'Ein 2D-Jump-and-Run-Spiel. Das Hauptziel war die Demonstration fortgeschrittener objektorientierter Programmierung (OOP) in JavaScript. Das Projekt beweist die Fähigkeit zur Strukturierung komplexer Logik durch Klassen, Kapselung und Vererbung, essentielle Fähigkeiten für jede große Codebasis.',
+        'en': 'A 2D jump-and-run game. The main goal was to demonstrate advanced Object-Oriented Programming (OOP) in JavaScript. The project proves the ability to structure complex logic using classes, encapsulation, and inheritance, essential skills for any large codebase.',
       },
       link: 'https://sharkie.jan-holtschke.de/',
       gitLink: 'https://github.com/BigOzzyOz/sharkie_game',
