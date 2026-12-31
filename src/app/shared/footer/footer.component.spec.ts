@@ -57,4 +57,9 @@ describe('FooterComponent', () => {
     arrow.click();
     expect(scrollSpy).toHaveBeenCalledWith('home', 120);
   });
+
+  it('should display the current year', () => {
+    const yearSpan: HTMLElement = fixture.nativeElement.querySelector('.top-footer span');
+    expect(yearSpan.textContent).toContain(new Date().getFullYear().toString());
+  });
 });
