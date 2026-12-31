@@ -1,5 +1,9 @@
 RewriteEngine On
 
+# www always redirects to the main domain
+RewriteCond %{HTTP_HOST} ^www\.jan-holtschke\.de$ [NC]
+RewriteRule ^(.*)$ https://jan-holtschke.de/$1 [R=301,L]
+
 # Existing files, links and folders are served directly
 RewriteCond %{REQUEST_FILENAME} -s [OR]
 RewriteCond %{REQUEST_FILENAME} -l [OR]
