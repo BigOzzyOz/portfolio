@@ -65,5 +65,6 @@ describe('PageMetaService', () => {
     const linkHome = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement;
     expect(linkHome).toBeTruthy();
     expect(linkHome.getAttribute('href')).toBe('https://jan-holtschke.de/');
+    expect(document.querySelectorAll('link[rel="canonical"]').length).toBe(1);
   });
 });

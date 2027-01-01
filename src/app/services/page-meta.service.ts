@@ -22,7 +22,7 @@ export class PageMetaService extends TitleStrategy {
             this.document.documentElement.lang = language;
             this.title.setTitle(texts[this.page() + 'Title']);
             this.meta.updateTag({ name: 'description', content: texts[this.page() + 'Description'] });
-            this.createOrUpdateCanonicalLinkTag();
+            this.updateCanonicalLinkTag();
         });
 
     }
@@ -38,16 +38,16 @@ export class PageMetaService extends TitleStrategy {
         else return address + this.page();
     }
 
-    private getCanonicalLinkTag(): HTMLLinkElement {
+    private createCanonicalLinkTag(): HTMLLinkElement {
         const link = this.document.createElement('link');
         link.setAttribute('rel', 'canonical');
         return link;
     }
 
-    private createOrUpdateCanonicalLinkTag() {
+    private updateCanonicalLinkTag() {
         let link = this.document.head.querySelector(`link[rel="canonical"]`) as HTMLLinkElement;
         if (!link) {
-            link = this.getCanonicalLinkTag();
+            link = this.createCanonicalLinkTag();
             this.document.head.appendChild(link);
         }
         link.setAttribute('href', this.getCanonicalUrl());
