@@ -20,6 +20,7 @@ RewriteRule ^(.*) /index.html [NC,L]
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Strict-Transport-Security "max-age=86400"
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'sha256-LMY6wYoFV9I4wWzxaq1N/dTpl4iurQktw706UCHK3vM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://o4510077623599104.ingest.de.sentry.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
   # Default: always check for a new version
   Header set Cache-Control "no-cache"
