@@ -22,11 +22,34 @@ export class PageMetaService extends TitleStrategy {
             this.document.documentElement.lang = language;
             this.title.setTitle(texts[this.page() + 'Title']);
             this.meta.updateTag({ name: 'description', content: texts[this.page() + 'Description'] });
+            this.createOrUpdateCanonicalLinkTag();
         });
+
     }
 
 
     override updateTitle(snapshot: RouterStateSnapshot) {
         this.page.set(this.buildTitle(snapshot) ?? 'home');
+    }
+
+    private getCanonicalUrl(): string {
+        const address = 'https://jan-holtschke.de/'
+        if (this.page() === 'home') return address;
+        else return address + this.page();
+    }
+
+    private getCanonicalLinkTag(): HTMLLinkElement {
+        const link = this.document.createElement('link');
+        link.setAttribute('rel', 'canonical');
+        return link;
+    }
+
+    private createOrUpdateCanonicalLinkTag() {
+        let link = this.document.head.querySelector(`link[rel="canonical"]`) as HTMLLinkElement;
+        if (!link) {
+            link = this.getCanonicalLinkTag();
+            this.document.head.appendChild(link);
+        }
+        link.setAttribute('href', this.getCanonicalUrl());
     }
 }
