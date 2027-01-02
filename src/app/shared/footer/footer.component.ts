@@ -14,4 +14,5 @@ import { RouterLink } from '@angular/router';
 export class FooterComponent {
   ls = inject(LanguageService);
   scroll = inject(ScrollService);
+  readonly currentYear: number = new Date().getFullYear();
 }

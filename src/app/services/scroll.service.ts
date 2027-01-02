@@ -11,9 +11,6 @@ export class ScrollService {
         if (!element) return;
         const offsetPosition = element.getBoundingClientRect().top + window.scrollY - offset;
 
-        window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-        });
+        window.scrollTo({ top: offsetPosition });
     }
 }

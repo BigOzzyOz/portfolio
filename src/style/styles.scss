@@ -9,9 +9,12 @@
   font-weight: 600;
   line-height: 1;
   color: #fff;
-  scroll-behavior: smooth;
   scroll-snap-type: y mandatory;
   word-break: break-word;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 
   &::-webkit-scrollbar {
     width: 8px;
